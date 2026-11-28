@@ -1,0 +1,144 @@
+import { useEffect, useRef } from 'react';
+
+const HomeGallery = () => {
+    const scrollContainerRef = useRef(null);
+
+    // Sample data for gallery items - duplicated for seamless infinite scroll
+    const galleryItems = [
+        {
+            id: 1,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/gallery/img.jpg',
+        },
+        {
+            id: 2,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/event/img.jpg',
+        },
+        {
+            id: 3,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/gallery/img3.jpg',
+        },
+        {
+            id: 4,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/event/img1.jpg',
+        },
+        {
+            id: 5,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/gallery/img1.jpg',
+        },
+        {
+            id: 6,
+            image: "http://drrahulneurosurgeon.com/Content/assets/images/event/img2.jpg",
+        },
+        {
+            id: 7,
+            image: 'https://www.drrahulneurosurgeon.com/Content/assets/images/gallery/img4.jpg',
+        },
+    ];
+
+    // Duplicate items for infinite scroll
+    const duplicatedItems = [...galleryItems, ...galleryItems, ...galleryItems];
+
+    useEffect(() => {
+        const scrollContainer = scrollContainerRef.current;
+        if (!scrollContainer) return;
+
+        let scrollAmount = 0;
+        const scrollStep = 1;
+        const scrollDelay = 30;
+        let scrollInterval;
+
+        const autoScroll = () => {
+            scrollAmount += scrollStep;
+            scrollContainer.scrollLeft = scrollAmount;
+
+            // Reset scroll position when we've scrolled through one complete set
+            const itemWidth = 320 + 24; // 320px width + 24px gap
+            const totalWidth = galleryItems.length * itemWidth;
+            
+            if (scrollAmount >= totalWidth) {
+                scrollAmount = 0;
+                scrollContainer.scrollLeft = 0;
+            }
+        };
+
+        const startScrolling = () => {
+            scrollInterval = setInterval(autoScroll, scrollDelay);
+        };
+
+        const stopScrolling = () => {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+        };
+
+        // Start initial scrolling
+        startScrolling();
+
+        // Event listeners for hover pause
+        const handleMouseEnter = () => stopScrolling();
+        const handleMouseLeave = () => startScrolling();
+
+        scrollContainer.addEventListener('mouseenter', handleMouseEnter);
+        scrollContainer.addEventListener('mouseleave', handleMouseLeave);
+
+        return () => {
+            stopScrolling();
+            if (scrollContainer) {
+                scrollContainer.removeEventListener('mouseenter', handleMouseEnter);
+                scrollContainer.removeEventListener('mouseleave', handleMouseLeave);
+            }
+        };
+    }, [galleryItems.length]);
+
+    return (
+        <div className="bg-gray-50 py-8 w-full">
+            {/* Full width container */}
+            <div className="w-full px-4 sm:px-6 lg:px-8">
+                {/* Header */}
+                <div className="text-center mb-12">
+                    <h1 className="text-3xl font-bold text-[#13335b] mb-2">Dr. Rahul Singh</h1>
+                    <p className="text-xl text-gray-600">Best Experienced Neurosurgeon in Lucknow</p>
+                </div>
+
+                {/* Full Width Auto Scrolling Gallery */}
+                <div className="w-full overflow-hidden">
+                    <div
+                        ref={scrollContainerRef}
+                        className="flex gap-6 overflow-x-hidden scrollbar-hide"
+                        style={{
+                            width: '100%',
+                            willChange: 'scroll-position'
+                        }}
+                    >
+                        {duplicatedItems.map((item, index) => (
+                            <div
+                                key={`${item.id}-${index}`}
+                                className="flex-shrink-0 w-80 h-64 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                            >
+                                <img
+                                    src={item.image}
+                                    alt={`Gallery Image ${item.id}`}
+                                    className="w-full h-full object-cover"
+                                    loading="lazy"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <style>{`
+                .scrollbar-hide {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+                .scrollbar-hide::-webkit-scrollbar {
+                    display: none;
+                }
+            `}</style>
+        </div>
+    );
+};
+
+export default HomeGallery;
