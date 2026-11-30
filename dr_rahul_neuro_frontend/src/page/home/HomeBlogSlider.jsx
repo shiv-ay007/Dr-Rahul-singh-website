@@ -70,7 +70,8 @@ const HomeBlogSlider = () => {
                     {blogData.map((post, index) => (
                         <div 
                             key={post.id} 
-                            className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden border border-gray-100"
+                            onClick={() => handleReadMore(post.slug)}
+                            className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden border border-gray-100 cursor-pointer"
                         >
                             {/* Image Container */}
                             <div className="relative h-56 overflow-hidden">
@@ -120,8 +121,8 @@ const HomeBlogSlider = () => {
 
                                 {/* Read More Button */}
                                 <button
-                                    onClick={() => handleReadMore(post.slug)}
-                                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                                    onClick={(e) => { e.stopPropagation(); handleReadMore(post.slug); }}
+                                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 cursor-pointer"
                                     style={{ 
                                         background: 'linear-gradient(135deg, #13335b 0%, #3b628b 100%)',
                                     }}

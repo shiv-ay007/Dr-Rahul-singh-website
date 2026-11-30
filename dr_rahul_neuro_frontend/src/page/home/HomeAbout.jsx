@@ -86,26 +86,24 @@ const AboutDoctor = () => {
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-1">
               <button
-                className="px-5 py-2.5 text-white text-sm font-medium rounded-md shadow-md bg-gradient-to-r from-[#13335b] to-[#3b628b] hover:shadow-lg transition-all"
+                className="px-5 py-2.5 text-white text-sm font-medium rounded-md shadow-md bg-gradient-to-r from-[#13335b] to-[#3b628b] hover:shadow-lg transition-all cursor-pointer"
                 onClick={()=>navigate("/contact")}
               >
                 BOOK APPOINTMENT
               </button>
 
-              <div className="flex items-center">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: secondaryColor }}>
-                  <a href="tel:+918400136465">
-                    <Phone size={18} className="text-white" />
-                  </a>
-                </div>
-                <div className="ml-3">
-                  <a href="tel:+918400136465">
-                    <p className="font-bold text-base" style={{ color: primaryColor }}>
+              <div className="flex items-center cursor-pointer">
+                <a href="tel:+918400136465" className="flex items-center cursor-pointer">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 cursor-pointer" style={{ backgroundColor: secondaryColor }}>
+                    <Phone size={18} className="text-white cursor-pointer" />
+                  </div>
+                  <div className="ml-3 cursor-pointer">
+                    <p className="font-bold text-base cursor-pointer" style={{ color: primaryColor }}>
                       +91 8400136465
                     </p>
-                  </a>
-                  <p className="text-gray-600 text-xs">Call for Consultation</p>
-                </div>
+                    <p className="text-gray-600 text-xs cursor-pointer">Call for Consultation</p>
+                  </div>
+                </a>
               </div>
             </div>
           </div>

@@ -317,7 +317,7 @@ const SpineSurgeryPage = () => {
                                             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                         </button>
                                         <button
-                                            className="text-white px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 transform hover:scale-105 shadow-lg"
+                                            className="text-white px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 transform hover:scale-105 shadow-lg cursor-pointer"
                                             style={{ background: `linear-gradient(45deg, #3b628b, #13335b)` }}
                                             onClick={() => navigate("/contact")}
                                         >
@@ -335,7 +335,7 @@ const SpineSurgeryPage = () => {
                             <h3 className="lg:text-4xl text-xl md:text-3xl font-bold mb-6 ">Ready to Take the Next Step in Your Brain Health Journey?</h3>
                             <p className="text-xl mb-8 text-justify md:text-center" style={{ color: '#c7d2fe' }}>Don't wait - early intervention and expert care can make all the difference. Schedule your consultation today.</p>
                             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                                <button className="text-white px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl flex items-center justify-center" style={{ background: `linear-gradient(45deg, #3b628b, #13335b)` }}  onClick={()=>navigate("/contact")}   >
+                                <button className="text-white px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl flex items-center justify-center cursor-pointer" style={{ background: `linear-gradient(45deg, #3b628b, #13335b)` }}  onClick={()=>navigate("/contact")}   >
                                     <Calendar className="w-5 h-5 mr-3" />
                                     Schedule Free Consultation
                                 </button>

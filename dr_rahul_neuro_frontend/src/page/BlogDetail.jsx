@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import Breadcrumb from "../component/Breadcrumb";
 import { blogData } from "./BlogPage";
 
@@ -12,6 +14,7 @@ const formattedDate = (date) =>
 
 const BlogDetail = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
 
   const blog = blogData.find((item) => item.slug === slug);
   const relatedBlogs = blogData.filter((item) => item.slug !== blog?.slug);
@@ -81,13 +84,15 @@ const BlogDetail = () => {
               />
 
               {/* Back Button */}
-              <Link
-                to="/blogs"
-                className="inline-flex items-center px-6 py-3 text-white font-medium rounded-lg hover:opacity-90 transition-opacity"
+              <motion.button
+                onClick={() => navigate(-1)}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-2 px-6 py-3 text-white font-medium rounded-lg hover:opacity-90 transition-opacity cursor-pointer shadow-md"
                 style={{ backgroundColor: '#13335b' }}
               >
-                ← Back to Blogs
-              </Link>
+                <ArrowLeft size={18} /> Back
+              </motion.button>
             </div>
           </div>
 

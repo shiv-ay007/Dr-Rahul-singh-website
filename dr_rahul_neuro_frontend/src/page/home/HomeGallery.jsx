@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const HomeGallery = () => {
     const scrollContainerRef = useRef(null);
+    const navigate = useNavigate();
 
     // Sample data for gallery items - duplicated for seamless infinite scroll
     const galleryItems = [
@@ -114,7 +116,8 @@ const HomeGallery = () => {
                         {duplicatedItems.map((item, index) => (
                             <div
                                 key={`${item.id}-${index}`}
-                                className="flex-shrink-0 w-80 h-64 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                                onClick={() => navigate('/gallery')}
+                                className="flex-shrink-0 w-80 h-64 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer"
                             >
                                 <img
                                     src={item.image}

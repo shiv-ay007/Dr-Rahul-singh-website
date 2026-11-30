@@ -75,6 +75,7 @@ export default function ServiceSection() {
           {services.map((service, index) => (
             <div
               key={service.id}
+              onClick={() => navigate(service.link)}
               className={`group relative overflow-hidden cursor-pointer rounded-3xl transition-all duration-500 transform hover:scale-105 bg-white ${
                 hoveredCard === service.id ? 'shadow-2xl shadow-[#3b628b]/20' : 'shadow-xl'
               } border border-gray-100 hover:border-[#3b628b]/20`}
@@ -124,7 +125,7 @@ export default function ServiceSection() {
                 </div>
                 
                 {/* CTA Button */}
-                <button className={`group/btn w-full py-3 px-6 bg-gradient-to-r from-[#13335b] to-[#3b628b] text-white rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-[#3b628b]/25`}   onClick={()=>navigate(service.link)}>
+                <button className={`group/btn w-full py-3 px-6 bg-gradient-to-r from-[#13335b] to-[#3b628b] text-white rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-[#3b628b]/25 cursor-pointer`} onClick={(e)=>{ e.stopPropagation(); navigate(service.link); }}>
                   Learn More
                   <ChevronRight className="w-5 h-5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </button>

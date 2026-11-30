@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
-
-body{
-     overflow-x: clip;
-     font-family: 'Poppins', sans-serif;
+body {
+  overflow-x: clip;
+  font-family: 'Poppins', sans-serif;
 }
 
 /* Serif font for headings */
@@ -11,13 +10,19 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
+/* Global Cursor Pointer for All Buttons, Links, Clickable Cards & Interactive Elements */
+button,
+[role="button"],
+a,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.cursor-pointer,
+[onclick] {
+  cursor: pointer !important;
+}
 
-
-
-
-
-
-
-
-
-/* yellow- #F3AE44  and  green-color #296E7C  and  grak blue color is #02262A */
+/* Ensure clickable card children also inherit pointer cursor */
+.cursor-pointer * {
+  cursor: pointer;
+}

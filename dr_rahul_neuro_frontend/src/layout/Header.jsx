@@ -67,7 +67,7 @@ export default function Header() {
             {/* Right side - Appointment Button */}
             <button 
               onClick={() => navigate("/contact")} 
-              className="relative group bg-gradient-to-r from-[#13335b] to-[#3b628b] hover:from-[#3b628b] hover:to-[#13335b] text-white font-bold py-2 px-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden mt-2 md:mt-0"
+              className="relative group bg-gradient-to-r from-[#13335b] to-[#3b628b] hover:from-[#3b628b] hover:to-[#13335b] text-white font-bold py-2 px-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden mt-2 md:mt-0 cursor-pointer"
             >
               <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
               <div className="relative flex items-center"  >
