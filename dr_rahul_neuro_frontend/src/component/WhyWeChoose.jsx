@@ -60,8 +60,8 @@ const WhyWeChooseUs = () => {
     ];
 
     return (
-        <div className="w-full bg-gray-50 lg:py-12 py-8 px-4 md:px-12">
-            <div className="container mx-auto lg:px-10">
+        <div className="w-full bg-gray-50 lg:py-12 py-8 px-4 sm:px-6 lg:px-8">
+            <div className="w-full mx-auto">
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Left Content */}
                     <div className="lg:w-1/2">
@@ -69,7 +69,7 @@ const WhyWeChooseUs = () => {
                             Why Choose Dr. Rahul Singh
                         </button>
 
-                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#13335b] mb-4">
+                        <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-[#13335b] mb-3 leading-tight">
                             Experienced Neurosurgeon in Lucknow
                         </h2>
 

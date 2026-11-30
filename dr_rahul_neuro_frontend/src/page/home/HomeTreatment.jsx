@@ -53,7 +53,7 @@ export default function ServiceSection() {
         <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-[#3b628b] bg-opacity-10 rounded-full animate-pulse delay-500"></div>
       </div> */}
       
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="w-full mx-auto relative z-10">
         {/* Header Section */}
         <div className="text-center lg:mb-16 mb-6">
           <div className="inline-flex items-center gap-2 bg-white backdrop-blur-sm rounded-full px-6 py-2 shadow-lg mb-6 border border-[#3b628b] border-opacity-20">
@@ -61,17 +61,11 @@ export default function ServiceSection() {
             <span className="text-[#13335b] font-medium">Premium Healthcare Services</span>
           </div>
           
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold text-[#13335b] mb-2 leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#13335b] mb-2 leading-tight">
             Expert Medical Care
           </h2>
           
-          {/* <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="h-1 w-16 bg-gradient-to-r from-[#3b628b] to-[#13335b] rounded-full"></div>
-            <Star className="w-6 h-6 text-[#3b628b] fill-current" />
-            <div className="h-1 w-16 bg-gradient-to-r from-[#13335b] to-[#3b628b] rounded-full"></div>
-          </div> */}
-          
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
             Experience world-class surgical excellence with cutting-edge technology and compassionate care
           </p>
         </div>

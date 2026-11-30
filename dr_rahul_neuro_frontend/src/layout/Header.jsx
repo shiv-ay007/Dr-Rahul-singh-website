@@ -39,8 +39,8 @@ export default function Header() {
       />
       {/* Top Info Bar (scrolls with page) */}
       <div className="w-full relative z-40 bg-gradient-to-r from-[#13335b] via-[#3b628b] to-[#13335b]">
-        <div className="bg-white/10 backdrop-blur-md border-b border-white/20 text-white py-1 px-4 md:px-8">
-          <div className="w-full mx-auto flex flex-col md:flex-row md:justify-between items-center container">
+        <div className="bg-white/10 backdrop-blur-md border-b border-white/20 text-white py-1 px-4 sm:px-6 lg:px-8">
+          <div className="w-full mx-auto flex flex-col md:flex-row md:justify-between items-center">
             {/* Left side - Phone and Email */}
             <div className="flex flex-col md:flex-row md:items-center space-y-2 md:space-y-0 md:space-x-6">
               <div className="flex items-center group hover:scale-105 transition-transform duration-300">
@@ -81,7 +81,7 @@ export default function Header() {
 
       {/* Main Navigation - Fixed / Sticky at top */}
       <header className={`sticky top-0 z-50 w-full bg-white transition-all duration-300 ${scrolled ? 'shadow-xl shadow-[#13335b]/15' : 'shadow-md'}`}>
-          <div className="w-full mx-auto flex justify-between items-center py-1 px-4">
+          <div className="w-full mx-auto flex justify-between items-center py-1 px-4 sm:px-6 lg:px-8">
             
             {/* Enhanced Logo Section */}
             <div className="flex items-center group">
@@ -116,11 +116,11 @@ export default function Header() {
             </div>
 
             {/* Enhanced Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-2 text-lg">
+            <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 text-[14px] xl:text-[15px]">
               <div className="relative group">
                 <Link 
                   to="/"
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
                   Home
                 </Link>
@@ -130,52 +130,49 @@ export default function Header() {
               <div className="relative group">
                 <Link 
                   to="/about"
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
                   About Us
                 </Link>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
               </div>
 
-              {/* Treatment Offered Dropdown */}
+              {/* Treatment Links Directly in Main Menu */}
               <div className="relative group">
-                <div
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10 cursor-pointer"
+                <Link 
+                  to="/treatments/brain-surgery"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
-                  Treatment Offered
-                  <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
-                </div>
+                  Brain Surgery
+                </Link>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
-                
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                  <Link 
-                    to="/treatments/brain-surgery" 
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
-                  >
-                    {/* <Brain className="h-4 w-4 mr-2 inline" /> */}
-                    Brain Surgery
-                  </Link>
-                  <Link 
-                    to="/treatments/spine-surgery" 
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
-                  >
-                    Spine Surgery
-                  </Link>
-                  <Link 
-                    to="/treatments/neuroendoscopy" 
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
-                  >
-                    Neuroendoscopy
-                  </Link>
-                </div>
+              </div>
+
+              <div className="relative group">
+                <Link 
+                  to="/treatments/spine-surgery"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
+                >
+                  Spine Surgery
+                </Link>
+                <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
+              </div>
+
+              <div className="relative group">
+                <Link 
+                  to="/treatments/neuroendoscopy"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
+                >
+                  Neuroendoscopy
+                </Link>
+                <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
               </div>
 
               <div className="relative group">
                 <Link 
                   to="/testimonials"
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
-                  {/* <Heart className="h-4 w-4 mr-2" /> */}
                   Testimonials
                 </Link>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
@@ -184,26 +181,24 @@ export default function Header() {
               {/* Gallery Dropdown */}
               <div className="relative group">
                 <div
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10 cursor-pointer"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 cursor-pointer whitespace-nowrap"
                 >
                   Gallery
-                  <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
+                  <ChevronDown className="ml-1 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
                 </div>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#13335b] to-[#3b628b] group-hover:w-full transition-all duration-500"></div>
                 
-                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-1.5 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                   <Link 
                     to="/gallery/photos" 
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
+                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
                   >
-                    {/* <Camera className="h-4 w-4 mr-2 inline" /> */}
                     Photo Gallery
                   </Link>
                   <Link 
                     to="/gallery/videos" 
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
+                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-[#3b628b]/10 hover:text-[#13335b] transition-all duration-300"
                   >
-                    {/* <Video className="h-4 w-4 mr-2 inline" /> */}
                     Video Gallery
                   </Link>
                 </div>
@@ -212,7 +207,7 @@ export default function Header() {
               <div className="relative group">
                 <Link 
                   to="/blog"
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
                   Blog
                 </Link>
@@ -222,7 +217,7 @@ export default function Header() {
               <div className="relative group">
                 <Link 
                   to="/contact"
-                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-2 px-3 rounded-lg hover:bg-[#3b628b]/10"
+                  className="flex items-center text-gray-700 hover:text-[#13335b] font-medium transition-all duration-300 hover:scale-105 py-1.5 px-2 xl:px-2.5 rounded-lg hover:bg-[#3b628b]/10 whitespace-nowrap"
                 >
                   Contact Us
                 </Link>
@@ -234,10 +229,10 @@ export default function Header() {
           {/* Enhanced Mobile Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden bg-white/95 backdrop-blur-lg shadow-inner border-t border-[#3b628b]/20">
-              <div className="px-4 py-4 space-y-2">
+              <div className="px-4 py-3 space-y-1.5 text-sm">
                 <Link 
                   to="/" 
-                  className="block py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Home
@@ -245,55 +240,42 @@ export default function Header() {
                 
                 <Link 
                   to="/about" 
-                  className="block py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   About Us
                 </Link>
 
-                {/* Mobile Treatment Offered Dropdown */}
-                <div>
-                  <button
-                    onClick={() => toggleDropdown('mobileTreatments')}
-                    className="flex items-center justify-between w-full py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b]"
-                  >
-                    Treatment Offered
-                    <ChevronDown className={`ml-1 h-4 w-4 transition-transform duration-300 ${activeDropdown === 'mobileTreatments' ? 'transform rotate-180' : ''}`} />
-                  </button>
-                  {activeDropdown === 'mobileTreatments' && (
-                    <div className="pl-4 space-y-1 mt-1">
-                      <Link 
-                        to="/treatments/brain-surgery" 
-                        className="block py-2 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <Brain className="h-4 w-4 mr-2 inline" />
-                        Brain Surgery
-                      </Link>
-                      <Link 
-                        to="/treatment/spine-surgery" 
-                        className="block py-2 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        Spine Surgery
-                      </Link>
-                      <Link 
-                        to="/treatment/neuroendoscopy" 
-                        className="block py-2 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        Neuroendoscopy
-                      </Link>
-                    </div>
-                  )}
-                </div>
+                {/* Direct Treatment Links in Mobile */}
+                <Link 
+                  to="/treatments/brain-surgery" 
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Brain Surgery
+                </Link>
+
+                <Link 
+                  to="/treatments/spine-surgery" 
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Spine Surgery
+                </Link>
+
+                <Link 
+                  to="/treatments/neuroendoscopy" 
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Neuroendoscopy
+                </Link>
 
                 <Link 
                   to="/testimonials" 
-                  className="block py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {/* <Heart className="h-4 w-4 mr-2 inline" /> */}
                   Testimonials
                 </Link>
 
@@ -301,16 +283,16 @@ export default function Header() {
                 <div>
                   <button
                     onClick={() => toggleDropdown('mobileGallery')}
-                    className="flex items-center justify-between w-full py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b]"
+                    className="flex items-center justify-between w-full py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b]"
                   >
                     Gallery
-                    <ChevronDown className={`ml-1 h-4 w-4 transition-transform duration-300 ${activeDropdown === 'mobileGallery' ? 'transform rotate-180' : ''}`} />
+                    <ChevronDown className={`ml-1 h-3.5 w-3.5 transition-transform duration-300 ${activeDropdown === 'mobileGallery' ? 'transform rotate-180' : ''}`} />
                   </button>
                   {activeDropdown === 'mobileGallery' && (
                     <div className="pl-4 space-y-1 mt-1">
                       <Link 
                         to="/gallery/photos" 
-                        className="block py-2 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
+                        className="block py-1.5 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <Camera className="h-4 w-4 mr-2 inline" />
@@ -318,7 +300,7 @@ export default function Header() {
                       </Link>
                       <Link 
                         to="/gallery/videos" 
-                        className="block py-2 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
+                        className="block py-1.5 px-3 text-sm text-gray-600 hover:bg-[#3b628b]/10 rounded transition-all duration-300"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <Video className="h-4 w-4 mr-2 inline" />
@@ -330,7 +312,7 @@ export default function Header() {
 
                 <Link 
                   to="/blog" 
-                  className="block py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Blog
@@ -338,7 +320,7 @@ export default function Header() {
 
                 <Link 
                   to="/contact" 
-                  className="block py-3 px-4 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
+                  className="block py-2 px-3 text-gray-700 hover:bg-gradient-to-r hover:from-[#3b628b]/10 hover:to-[#13335b]/10 rounded-lg transition-all duration-300 hover:text-[#13335b] hover:scale-105 hover:shadow-md"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Contact Us

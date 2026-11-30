@@ -54,11 +54,11 @@ const HomeBlogSlider = () => {
     };
 
     return (
-        <section className="bg-gray-100 lg:py-16 py-10">
-            <div className="container mx-auto lg:px-6 px-4">
+        <section className="bg-gray-100 lg:py-16 py-10 px-4 sm:px-6 lg:px-8">
+            <div className="w-full mx-auto">
                 {/* Header */}
                 <div className="text-center lg:mb-12 mb-6">
-                    <h2 className="lg:text-4xl text-2xl md:text-3xl font-bold text-gray-800 mb-4">Latest Blog Posts</h2>
+                    <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-gray-800 mb-3">Latest Blog Posts</h2>
                     <div className="w-24 h-1 mx-auto rounded-full" style={{ backgroundColor: '#13335b' }}></div>
                     <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
                         Stay updated with the latest insights and expert advice on health and medical topics

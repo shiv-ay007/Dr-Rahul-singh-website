@@ -13,6 +13,7 @@ import {
   Star
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import codecrafterLogo from '../assets/codecrafter-logo.webp';
 
 export default function Footer() {
   const [year] = useState(new Date().getFullYear());
@@ -23,7 +24,7 @@ export default function Footer() {
       <div className="h-1 bg-gradient-to-r from-white via-blue-200 to-white"></div>
 
       {/* Main Footer Section */}
-      <div className="container mx-auto px-6 lg:px-12 py-16">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {/* Column 1: About */}
@@ -200,19 +201,26 @@ export default function Footer() {
 
       {/* Copyright Bar */}
       <div className="bg-black/20 backdrop-blur-sm border-t border-white/10">
-        <div className="container mx-auto px-6 lg:px-12 py-6">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-center items-center text-sm">
             <div className="mb-3 md:mb-0 text-gray-200">
               © {year} Dr. Rahul Singh Neurosurgeon || All rights Reserved
             </div>
-            <div className="flex items-center text-gray-200 ml-1" >
+            <div className="flex items-center text-gray-200 ml-1">
               <span> Powered by: </span>
-              <span className="ml-2 font-semibold text-white">
-                <a href='https://www.codecrafter.co.in/'>
-                  Code Crafter Web Solution
-                </a>
-
-              </span>
+              <a
+                href="https://www.codecrafter.co.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 inline-flex items-center hover:opacity-90 hover:scale-105 transition-all"
+              >
+                <img
+                  src={codecrafterLogo}
+                  alt="Code Crafter Web Solutions"
+                  className="h-7 w-auto object-contain brightness-0 invert"
+                  style={{ filter: 'brightness(0) invert(1)' }}
+                />
+              </a>
             </div>
           </div>
         </div>

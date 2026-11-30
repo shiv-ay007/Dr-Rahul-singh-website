@@ -110,8 +110,8 @@ const ClinicStats = () => {
         background: `linear-gradient(135deg, ${hexToRgba('#13335b', 0.95)}, ${hexToRgba('#3b628b', 0.88)})`,
       }}
     >
-      <div className="container mx-auto px-4 flex items-center justify-center flex-col">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 text-center mx-auto w-full max-w-6xl">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center flex-col">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6 text-center w-full">
           {stats.map((item) => (
             <div
               key={item.id}

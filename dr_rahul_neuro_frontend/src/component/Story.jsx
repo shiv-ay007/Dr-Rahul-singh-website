@@ -81,17 +81,17 @@ const PatientStories = () => {
 
   return (
     <div className="bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-100 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 py-10">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Header Section */}
         <div className="text-center lg:mb-10 mb-6 ">
           {/* <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6" style={{backgroundColor: '#13335b'}}>
             <Heart className="w-8 h-8 text-white" fill="currentColor" />
           </div> */}
-          <h2 className="lg:text-5xl text-2xl font-bold mb-6" style={{color: '#13335b'}}>
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold mb-4" style={{color: '#13335b'}}>
             Patient Success Stories
           </h2>
-          <div className="w-24 h-1 mx-auto rounded-full mb-6" style={{backgroundColor: '#3b628b'}}></div>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed text-justify lg:text-center">
+          <div className="w-20 h-1 mx-auto rounded-full mb-5" style={{backgroundColor: '#3b628b'}}></div>
+          <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed text-justify lg:text-center">
             Hear from our patients about their journey to recovery and the life-changing impact of our medical care. 
             These inspiring stories showcase the dedication and expertise that drives our mission.
           </p>

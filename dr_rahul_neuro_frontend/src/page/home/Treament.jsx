@@ -48,7 +48,7 @@ const InfoCards = () => {
 
   return (
     <section className="overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-4 py-8 relative">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
         {/* Subtle curved background */}
         <div className="absolute inset-0 bg-gray-50/60 rounded-full scale-[1.15] -z-10 transform -translate-y-24 h-[120%] pointer-events-none"></div>
 
