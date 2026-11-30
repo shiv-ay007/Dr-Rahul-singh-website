@@ -39,16 +39,16 @@ const ScrollToTop = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-40">
       <button
         onClick={scrollToTop}
-        aria-label="Slide to top"
-        title="Slide to top"
-        className={`relative group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-gradient-to-tr from-[#13335b] to-[#3b628b] text-white shadow-2xl transition-all duration-500 ease-out transform ${
+        aria-label="Back to top"
+        title="Back to top"
+        className={`relative group w-11 h-11 sm:w-13 sm:h-13 rounded-full flex items-center justify-center bg-slate-900 text-white shadow-2xl transition-all duration-300 ease-out transform border border-slate-700/80 ${
           isVisible
             ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
             : 'opacity-0 translate-y-6 scale-75 pointer-events-none'
-        } hover:scale-110 hover:shadow-[#13335b]/40 hover:-translate-y-1 active:scale-95`}
+        } hover:scale-110 hover:bg-slate-800 hover:-translate-y-1 active:scale-95`}
       >
         {/* SVG Circular Scroll Progress Ring */}
         <svg
@@ -60,7 +60,7 @@ const ScrollToTop = () => {
             cy="50"
             r="42"
             fill="transparent"
-            stroke="rgba(255, 255, 255, 0.2)"
+            stroke="rgba(255, 255, 255, 0.15)"
             strokeWidth="5"
           />
           <circle
@@ -68,7 +68,7 @@ const ScrollToTop = () => {
             cy="50"
             r="42"
             fill="transparent"
-            stroke="#ffffff"
+            stroke="#0d9488"
             strokeWidth="5"
             strokeDasharray="264"
             strokeDashoffset={264 - (264 * Math.min(scrollProgress, 100)) / 100}
@@ -78,7 +78,7 @@ const ScrollToTop = () => {
         </svg>
 
         {/* Upward Arrow Icon */}
-        <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:-translate-y-1" />
+        <ArrowUp className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-0.5 text-teal-400" />
       </button>
     </div>
   );

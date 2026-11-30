@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   Facebook,
-  Twitter,
   Youtube,
   Linkedin,
   Instagram,
@@ -10,220 +9,225 @@ import {
   MapPin,
   ChevronRight,
   Clock,
-  Star
+  ShieldCheck,
+  Brain,
+  ExternalLink
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import codecrafterLogo from '../assets/codecrafter-logo.webp';
+import logo from '../assets/logo1.png';
 
 export default function Footer() {
   const [year] = useState(new Date().getFullYear());
 
   return (
-    <footer className="relative" style={{ background: 'linear-gradient(135deg, #13335b 0%, #3b628b 100%)' }}>
-      {/* Decorative Top Border */}
-      <div className="h-1 bg-gradient-to-r from-white via-blue-200 to-white"></div>
+    <footer className="relative bg-[#0a0a0a] text-slate-300 border-t border-neutral-900">
+      {/* Decorative Accent Top Line */}
+      <div className="h-1 bg-gradient-to-r from-teal-500 via-neutral-700 to-teal-500"></div>
 
-      {/* Main Footer Section */}
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Main Footer Container */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
 
-          {/* Column 1: About */}
+          {/* Column 1: Doctor Profile & Brand */}
           <div className="space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-                <div className="w-8 h-8 bg-gradient-to-r from-white to-blue-100 rounded-full flex items-center justify-center mr-3">
-                  <div className="w-4 h-4 rounded-full" style={{ backgroundColor: '#13335b' }}></div>
-                </div>
-                About Us
-              </h2>
+            <NavLink to="/" className="inline-flex items-center gap-3.5 group">
+              <img 
+                src={logo} 
+                alt="Dr. Rahul Singh Neurosurgeon" 
+                className="h-14 w-auto object-contain bg-white rounded-xl p-1.5 shadow-sm group-hover:scale-102 transition-transform" 
+              />
+            </NavLink>
 
-              {/* Logo placeholder */}
-              <NavLink to="/" className="block mb-6 p-4 bg-white/10 hover:bg-white/15 backdrop-blur-sm rounded-xl border border-white/20 transition-all cursor-pointer">
-                <div className="h-12 bg-white/20 rounded-lg flex items-center justify-center text-white font-bold">
-                  Dr. Rahul Singh
-                </div>
-              </NavLink>
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Dr. Rahul Singh is a Senior Neurosurgeon in Lucknow with over 15+ years of surgical expertise in brain tumors, complex spine disorders, and minimally invasive neuroendoscopy.
+            </p>
 
-              <p className="text-gray-200 text-sm leading-relaxed">
-                Providing specialized neurosurgical care with advanced techniques and compassionate service for all patients.
-              </p>
-            </div>
-
-            {/* Social Media */}
-            <div>
-              <h3 className="font-semibold mb-4 text-white">Follow Us</h3>
-              <div className="flex space-x-3">
-                <a href="#" className="group bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-300 border border-white/20 hover:border-white/40">
-                  <Facebook size={18} className="text-white group-hover:scale-110 transition-transform" />
+            <div className="space-y-2">
+              <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+                Connect With Us
+              </span>
+              <div className="flex items-center space-x-2.5">
+                <a 
+                  href="https://facebook.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-teal-600 text-slate-300 hover:text-white flex items-center justify-center border border-neutral-800 transition-all duration-200"
+                  aria-label="Facebook"
+                >
+                  <Facebook size={16} />
                 </a>
-                <a href="#" className="group bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-300 border border-white/20 hover:border-white/40">
-                  <Youtube size={18} className="text-white group-hover:scale-110 transition-transform" />
+                <a 
+                  href="https://youtube.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center border border-neutral-800 transition-all duration-200"
+                  aria-label="YouTube"
+                >
+                  <Youtube size={16} />
                 </a>
-                <a href="#" className="group bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-300 border border-white/20 hover:border-white/40">
-                  <Linkedin size={18} className="text-white group-hover:scale-110 transition-transform" />
+                <a 
+                  href="https://linkedin.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center border border-neutral-800 transition-all duration-200"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin size={16} />
                 </a>
-                <a href="#" className="group bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-300 border border-white/20 hover:border-white/40">
-                  <Instagram size={18} className="text-white group-hover:scale-110 transition-transform" />
+                <a 
+                  href="https://instagram.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-neutral-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center border border-neutral-800 transition-all duration-200"
+                  aria-label="Instagram"
+                >
+                  <Instagram size={16} />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Navigate */}
+          {/* Column 2: Specialties & Treatments */}
           <div>
-            <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-              <div className="w-8 h-8 bg-gradient-to-r from-white to-blue-100 rounded-full flex items-center justify-center mr-3">
-                <ChevronRight size={16} style={{ color: '#13335b' }} />
-              </div>
-              Navigate
-            </h2>
-            <ul className="space-y-3">
+            <h3 className="text-white text-base font-bold mb-5 flex items-center gap-2">
+              <span className="w-1.5 h-4 bg-teal-500 rounded-full"></span>
+              <span>Treatments</span>
+            </h3>
+
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               {[
-                { label: "About Dr. Rahul Singh", link: "/about" },
-                { label: "Brain Surgery", link: "/treatments/brain-surgery" },
+                { label: "Brain Tumor Surgery", link: "/brain-tumor/brain-surgery" },
                 { label: "Spine Surgery", link: "/treatments/spine-surgery" },
+                { label: "Minimally Invasive Spine Surgery", link: "/neurosurgery/minimally-invasive-spine-surgery" },
                 { label: "Neuroendoscopy", link: "/treatments/neuroendoscopy" },
-                { label: "Photo Gallery", link: "/gallery/photos" },
-                { label: "Video Gallery", link: "/gallery/videos" },
-                { label: "Blog", link: "/blog" },
-                { label: "Testimonial", link: "/testimonials" },
-                { label: "Contact Us", link: "/contact" },
+                { label: "Pediatric Brain Disorders", link: "/brain-tumor/pediatric-brain-disorders" },
+                { label: "Infective Brain Disorders", link: "/brain-tumor/infective-brain-disorders" },
               ].map((item, index) => (
-                <li key={index} className="group">
+                <li key={index}>
                   <NavLink
                     to={item.link}
                     className={({ isActive }) =>
-                      `flex items-center text-gray-200 hover:text-white transition-all duration-300 hover:translate-x-2 cursor-pointer ${
-                        isActive ? 'text-white font-semibold' : ''
+                      `flex items-center gap-2 text-slate-400 hover:text-white transition-colors duration-200 ${
+                        isActive ? 'text-teal-400 font-semibold' : ''
                       }`
                     }
                   >
-                    <div className="w-2 h-2 bg-white rounded-full mr-3 group-hover:scale-125 transition-transform"></div>
-                    <span className="text-sm">{item.label}</span>
+                    <ChevronRight size={13} className="text-teal-500 shrink-0" />
+                    <span>{item.label}</span>
                   </NavLink>
                 </li>
               ))}
             </ul>
-
           </div>
 
-          {/* Column 3: Connect */}
+          {/* Column 3: Quick Navigation */}
           <div>
-            <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-              <div className="w-8 h-8 bg-gradient-to-r from-white to-blue-100 rounded-full flex items-center justify-center mr-3">
-                <Phone size={16} style={{ color: '#13335b' }} />
-              </div>
-              Connect
-            </h2>
+            <h3 className="text-white text-base font-bold mb-5 flex items-center gap-2">
+              <span className="w-1.5 h-4 bg-teal-500 rounded-full"></span>
+              <span>Quick Links</span>
+            </h3>
 
-            <div className="space-y-4">
-              <div className="group bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 hover:border-white/20 transition-all duration-300 w-full">
-                <a
-                  href="https://www.google.co.in/maps/place/Dr+Rahul+Singh,+Neurosurgeon+in+Lucknow+(Brain,+Spine+%26+Peripheral+nerve+Surgeon)/@26.9227029,80.9444065,17z/data=!3m1!4b1!4m6!3m5!1s0x399bff512d12f739:0x36467f3f86abd718!8m2!3d26.9226981!4d80.9469814!16s%2Fg%2F11rd2pc7wg?entry=ttu&g_ep=EgoyMDI1MDUyMS4wIKXMDSoASAFQAw%3D%3D" className="flex items-start" >
-                  <div className="mr-3 mt-1">
-                    <MapPin size={18} className="text-white" />
-                  </div>
-                  <span className="text-gray-200 text-sm leading-relaxed">
-                    Landmark Advance Neurospine Care Super Speciality Hospital
-                  </span>
-                </a>
-              </div>
-
-              <div className="space-y-3">
-                <a href="tel:+918400136465" className="flex items-center group bg-white/5 backdrop-blur-sm rounded-lg p-3 border border-white/10 hover:border-white/20 transition-all duration-300">
-                  <Phone size={18} className="mr-3 text-white group-hover:scale-110 transition-transform" />
-                  <span className="text-gray-200">+91-8400136465</span>
-                </a>
-
-
-                
-                <a href="mailto:info@drrahulneurosurgeon.com" className="flex items-center flex-wrap group bg-white/5 backdrop-blur-sm rounded-lg p-3 border border-white/10 hover:border-white/20 transition-all duration-300 w-full">
-                  <Mail size={18} className="mr-3 text-white group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="text-gray-200 text-sm break-all">
-                    info@drrahulneurosurgeon.com
-                  </span>
-                </a>
-
-
-
-                <div className="flex items-center bg-white/5 backdrop-blur-sm rounded-lg p-3 border border-white/10">
-                  <Clock size={18} className="mr-3 text-white" />
-                  <span className="text-gray-200">10AM - 8PM</span>
-                </div>
-              </div>
-            </div>
-            {/* 
-            <div className="mt-6">
-              <a href="#" className="inline-block bg-white hover:bg-gray-100 font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1" style={{ color: '#13335b' }}>
-                Admin Login
-              </a>
-            </div> */}
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {[
+                { label: "About Dr. Rahul Singh", link: "/about" },
+                { label: "Patient Testimonials", link: "/testimonials" },
+                { label: "Photo Gallery", link: "/gallery/photos" },
+                { label: "Video Gallery", link: "/gallery/videos" },
+                { label: "Neurosurgery Blog", link: "/blog" },
+                { label: "Contact & OPD Schedule", link: "/contact" },
+                { label: "Feedback Form", link: "/feedback" },
+              ].map((item, index) => (
+                <li key={index}>
+                  <NavLink
+                    to={item.link}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2 text-slate-400 hover:text-white transition-colors duration-200 ${
+                        isActive ? 'text-teal-400 font-semibold' : ''
+                      }`
+                    }
+                  >
+                    <ChevronRight size={13} className="text-neutral-600 shrink-0" />
+                    <span>{item.label}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Column 4: Map & Rating */}
+          {/* Column 4: Clinic Info & Map */}
           <div>
-            <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-              <div className="w-8 h-8 bg-gradient-to-r from-white to-blue-100 rounded-full flex items-center justify-center mr-3">
-                <MapPin size={16} style={{ color: '#13335b' }} />
-              </div>
-              Find Us
-            </h2>
+            <h3 className="text-white text-base font-bold mb-5 flex items-center gap-2">
+              <span className="w-1.5 h-4 bg-teal-500 rounded-full"></span>
+              <span>Find & Contact Us</span>
+            </h3>
 
-            {/* Map Container */}
-            <div className="rounded-2xl overflow-hidden h-48 bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.3945773634146!2d80.94440647489535!3d26.922702859662163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bff512d12f739%3A0x36467f3f86abd718!2sDr%20Rahul%20Singh%2C%20Neurosurgeon%20in%20Lucknow%20(Brain%2C%20Spine%20%26%20Peripheral%20nerve%20Surgeon)!5e0!3m2!1sen!2sin!4v1748343420506!5m2!1sen!2sin"
-                className="w-full h-full border-0"
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-
-
-            {/* Google Rating */}
-            {/* <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
-              <p className="text-gray-200 text-sm mb-2">Google Rating</p>
-              <div className="flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-white mr-2">5.0</span>
-                <div className="flex text-white">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={16} fill="currentColor" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs text-gray-300">Based on patient reviews</p>
-            </div> */}
-
-
-          </div>
-        </div>
-      </div>
-
-      {/* Copyright Bar */}
-      <div className="bg-black/20 backdrop-blur-sm border-t border-white/10">
-        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-center items-center text-sm">
-            <div className="mb-3 md:mb-0 text-gray-200">
-              © {year} Dr. Rahul Singh Neurosurgeon || All rights Reserved
-            </div>
-            <div className="flex items-center text-gray-200 ml-1">
-              <span> Powered by: </span>
+            <div className="space-y-3.5 text-xs sm:text-sm">
               <a
-                href="https://www.codecrafter.co.in/"
+                href="https://www.google.co.in/maps/place/Dr+Rahul+Singh,+Neurosurgeon+in+Lucknow+(Brain,+Spine+%26+Peripheral+nerve+Surgeon)/@26.9227029,80.9444065,17z"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 inline-flex items-center hover:opacity-90 hover:scale-105 transition-all"
+                className="flex items-start gap-2.5 text-slate-400 hover:text-white transition-colors group"
               >
-                <img
-                  src={codecrafterLogo}
-                  alt="Code Crafter Web Solutions"
-                  className="h-7 w-auto object-contain brightness-0 invert"
-                  style={{ filter: 'brightness(0) invert(1)' }}
-                />
+                <MapPin size={16} className="text-teal-500 shrink-0 mt-0.5" />
+                <span className="leading-snug">
+                  Landmark Advance Neurospine Care Hospital, Jankipuram, Lucknow, UP
+                </span>
               </a>
+
+              <a 
+                href="tel:8400136465" 
+                className="flex items-center gap-2.5 text-slate-400 hover:text-teal-400 transition-colors"
+              >
+                <Phone size={15} className="text-teal-500 shrink-0" />
+                <span>+91 8400136465</span>
+              </a>
+
+              <a 
+                href="mailto:info@drrahulneurosurgeon.com" 
+                className="flex items-center gap-2.5 text-slate-400 hover:text-teal-400 transition-colors break-all"
+              >
+                <Mail size={15} className="text-teal-500 shrink-0" />
+                <span>info@drrahulneurosurgeon.com</span>
+              </a>
+
+              <div className="flex items-center gap-2.5 text-slate-400">
+                <Clock size={15} className="text-teal-500 shrink-0" />
+                <span>Mon - Sat: 10:00 AM - 8:00 PM</span>
+              </div>
+
+              {/* Map embed thumbnail */}
+              <div className="rounded-xl overflow-hidden h-28 border border-neutral-800 mt-2">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.3945773634146!2d80.94440647489535!3d26.922702859662163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bff512d12f739%3A0x36467f3f86abd718!2sDr%20Rahul%20Singh%2C%20Neurosurgeon%20in%20Lucknow!5e0!3m2!1sen!2sin!4v1748343420506!5m2!1sen!2sin"
+                  className="w-full h-full border-0"
+                  allowFullScreen=""
+                  loading="lazy"
+                  title="Dr. Rahul Singh Clinic Location"
+                ></iframe>
+              </div>
             </div>
           </div>
+
+        </div>
+
+        {/* Bottom Bar: Copyright & Powered by Code Crafter */}
+        <div className="border-t border-neutral-900 mt-14 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>© {year} Dr. Rahul Singh Neurosurgeon. All rights reserved.</p>
+
+          <a 
+            href="https://codecrafter.co.in" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors group"
+          >
+            <span>Powered by:</span>
+            <img 
+              src={codecrafterLogo} 
+              alt="Code Crafter" 
+              className="h-5 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity" 
+            />
+          </a>
         </div>
       </div>
     </footer>

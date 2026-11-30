@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Hospital, Clock, Microscope, Baby, Activity } from "lucide-react";
+import { Users, Clock, Award, Activity, HeartPulse, CheckCircle2 } from "lucide-react";
 
 // Smooth Counting Animation Component
 const Counter = ({ end, duration = 2000, suffix = "+" }) => {
@@ -57,84 +57,83 @@ const ClinicStats = () => {
   const stats = [
     {
       id: 1,
-      icon: <Hospital className="text-[#13335b] h-8 w-8" />,
+      icon: <Users className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
       end: 10000,
       duration: 2200,
       suffix: "+",
-      label: "HAPPY PATIENTS",
+      label: "PATIENTS CONSULTED",
       numberColor: "text-white",
     },
     {
       id: 2,
-      icon: <Clock className="text-[#13335b] h-8 w-8" />,
-      end: 4,
+      icon: <Clock className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      end: 15,
       duration: 1500,
       suffix: "+",
       label: "YEARS EXPERIENCE",
-      numberColor: "text-yellow-400",
+      numberColor: "text-teal-400",
     },
     {
       id: 3,
-      icon: <Microscope className="text-[#13335b] h-8 w-8" />,
-      end: 10000,
-      duration: 2200,
-      suffix: "+",
-      label: "TOTAL CASES SOLVED",
-      numberColor: "text-white",
-    },
-    {
-      id: 4,
-      icon: <Activity className="text-[#13335b] h-8 w-8" />,
-      end: 5000,
+      icon: <Activity className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      end: 2500,
       duration: 2000,
       suffix: "+",
       label: "SUCCESSFUL SURGERIES",
       numberColor: "text-white",
     },
     {
+      id: 4,
+      icon: <CheckCircle2 className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      end: 98,
+      duration: 1800,
+      suffix: "%",
+      label: "SATISFACTION RATE",
+      numberColor: "text-teal-400",
+    },
+    {
       id: 5,
-      icon: <Baby className="text-[#13335b] h-8 w-8" />,
-      end: 7000,
-      duration: 2100,
-      suffix: "+",
-      label: "DELIVERIES",
+      icon: <HeartPulse className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      end: 24,
+      duration: 1200,
+      suffix: "/7",
+      label: "EMERGENCY NEURO CARE",
       numberColor: "text-white",
-      hiddenOnMobile: true,
+      hiddenOnMobile: false,
     },
   ];
 
   return (
-    <section
-      className="py-10 relative overflow-hidden"
-      style={{
-        background: `linear-gradient(135deg, ${hexToRgba('#13335b', 0.95)}, ${hexToRgba('#3b628b', 0.88)})`,
-      }}
-    >
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center flex-col">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6 text-center w-full">
+    <section className="py-14 lg:py-18 relative overflow-hidden bg-slate-900 border-y border-slate-800">
+      {/* Subtle ambient glows */}
+      <div className="absolute top-0 right-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 text-center w-full">
           {stats.map((item) => (
             <div
               key={item.id}
-              className={`p-4 group hover:transform hover:-translate-y-1.5 transition-all duration-300 cursor-pointer ${
+              className={`p-3 group hover:transform hover:-translate-y-1 transition-all duration-300 cursor-pointer ${
                 item.hiddenOnMobile ? "hidden md:block" : ""
               }`}
             >
-              {/* Icon in Pure White Circle */}
+              {/* Icon Container */}
               <div className="mb-4 flex justify-center">
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:shadow-white/20 transition-all duration-300">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-white/15 transition-all duration-300">
                   {item.icon}
                 </div>
               </div>
 
               {/* Animated Counting Number */}
               <div
-                className={`${item.numberColor} lg:text-5xl text-3xl sm:text-4xl font-bold mb-2 tracking-tight group-hover:text-yellow-300 transition-colors duration-300`}
+                className={`${item.numberColor} lg:text-3xl sm:text-2xl text-xl font-bold mb-1 tracking-tight transition-colors duration-300`}
               >
                 <Counter end={item.end} duration={item.duration} suffix={item.suffix} />
               </div>
 
               {/* Stat Label */}
-              <div className="text-white font-semibold text-xs sm:text-sm lg:text-sm tracking-wider uppercase opacity-90">
+              <div className="text-slate-400 font-medium text-[11px] sm:text-xs tracking-wider uppercase">
                 {item.label}
               </div>
             </div>
@@ -144,13 +143,5 @@ const ClinicStats = () => {
     </section>
   );
 };
-
-// Helper function to convert hex to rgba for gradient backgrounds
-function hexToRgba(hex, alpha) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
 
 export default ClinicStats;

@@ -103,7 +103,7 @@ const ContactPage = () => {
 
               <div className="space-y-8">
                 <div className="flex items-start group">
-                  <div className="bg-gradient-to-br from-[#3b628b] to-[#13335b] lg:p-4 p-2 rounded-2xl mr-4 shadow-lg group-hover:shadow-xl transition-all duration-300">
+                  <div className="bg-slate-900 group-hover:bg-teal-600 lg:p-4 p-2 rounded-2xl mr-4 shadow-md group-hover:shadow-lg transition-all duration-300">
                     <a
                       href="https://www.google.co.in/maps/place/Dr+Rahul+Singh,+Neurosurgeon+in+Lucknow+(Brain,+Spine+%26+Peripheral+nerve+Surgeon)/@26.9227029,80.9444065,17z/data=!3m1!4b1!4m6!3m5!1s0x399bff512d12f739:0x36467f3f86abd718!8m2!3d26.9226981!4d80.9469814!16s%2Fg%2F11rd2pc7wg?entry=ttu&g_ep=EgoyMDI1MDUyMS4wIKXMDSoASAFQAw%3D%3D"
                       target="_blank"
@@ -131,7 +131,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start group">
-                  <div className="bg-gradient-to-br from-[#3b628b] to-[#13335b] lg:p-4 p-2 rounded-2xl mr-4 shadow-lg group-hover:shadow-xl transition-all duration-300">
+                  <div className="bg-slate-900 group-hover:bg-teal-600 lg:p-4 p-2 rounded-2xl mr-4 shadow-md group-hover:shadow-lg transition-all duration-300">
                     <a href="tel:+918400136465" >
 
 
@@ -139,7 +139,7 @@ const ContactPage = () => {
                     </a>
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#13335b] text-lg mb-2">Phone</h3>
+                    <h3 className="font-bold text-slate-900 text-lg mb-2">Phone</h3>
                     <p className="text-gray-700 font-semibold">
                       <a href="tel:+918400136465" className="hover:underline">
                         +91 8400136465
@@ -156,7 +156,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start group">
-                  <div className="bg-gradient-to-br from-[#3b628b] to-[#13335b] lg:p-4 p-2 rounded-2xl mr-4 shadow-lg group-hover:shadow-xl transition-all duration-300">
+                  <div className="bg-slate-900 group-hover:bg-teal-600 lg:p-4 p-2 rounded-2xl mr-4 shadow-md group-hover:shadow-lg transition-all duration-300">
                     <a href="mailto:info@drrahulneurosurgeon.com">
 
 
@@ -164,7 +164,7 @@ const ContactPage = () => {
                     </a>
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#13335b] text-lg mb-2">Email</h3>
+                    <h3 className="font-bold text-slate-900 text-lg mb-2">Email</h3>
                     <a href="mailto:info@drrahulneurosurgeon.com" className="hover:underline">
                       info@drrahulneurosurgeon.com
                     </a>
@@ -173,7 +173,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start group">
-                  <div className="bg-gradient-to-br from-[#3b628b] to-[#13335b] lg:p-4 p-2 rounded-2xl mr-4 shadow-lg group-hover:shadow-xl transition-all duration-300">
+                  <div className="bg-slate-900 group-hover:bg-teal-600 lg:p-4 p-2 rounded-2xl mr-4 shadow-md group-hover:shadow-lg transition-all duration-300">
                     <Clock className="text-white h-6 w-6" />
                   </div>
                   <div>
@@ -434,9 +434,9 @@ const ContactPage = () => {
 
                   <button
                     type="submit"
-                    className="w-full md:w-auto inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-[#3b628b] to-[#13335b] hover:from-[#13335b] hover:to-[#3b628b] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                    className="w-full md:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                   >
-                    <Send className="mr-3 h-5 w-5" />
+                    <Send className="mr-2.5 h-4 w-4 text-teal-400" />
                     Send Message
                   </button>
                 </div>

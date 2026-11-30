@@ -94,13 +94,20 @@ const HomeGallery = () => {
     }, [galleryItems.length]);
 
     return (
-        <div className="bg-gray-50 py-8 w-full">
+        <div className="bg-minimal-grid py-16 lg:py-20 w-full relative overflow-hidden">
+            {/* Ambient glows */}
+            <div className="absolute top-0 right-1/4 w-80 h-80 bg-blue-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            
             {/* Full width container */}
-            <div className="w-full px-4 sm:px-6 lg:px-8">
+            <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header */}
                 <div className="text-center mb-12">
-                    <h1 className="text-3xl font-bold text-[#13335b] mb-2">Dr. Rahul Singh</h1>
-                    <p className="text-xl text-gray-600">Best Experienced Neurosurgeon in Lucknow</p>
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Glimpse of Excellence
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-2 tracking-tight">Clinical & Academic Highlights</h2>
+                    <p className="text-sm sm:text-base text-slate-600">Dedicated neurosurgical care, surgical fellowships, and clinical workshops in Lucknow</p>
                 </div>
 
                 {/* Full Width Auto Scrolling Gallery */}
@@ -117,7 +124,7 @@ const HomeGallery = () => {
                             <div
                                 key={`${item.id}-${index}`}
                                 onClick={() => navigate('/gallery')}
-                                className="flex-shrink-0 w-80 h-64 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer"
+                                className="flex-shrink-0 w-80 h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer border border-gray-100"
                             >
                                 <img
                                     src={item.image}

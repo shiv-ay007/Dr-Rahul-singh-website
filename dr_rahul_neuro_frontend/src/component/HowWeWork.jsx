@@ -57,12 +57,16 @@ export default function HowWeWork() {
     setActiveStep(activeStep === index ? null : index);
   };
 
-  const primaryColor = '#13335b'; // Dark Blue
-  const secondaryColor = '#3b628b'; // Light Blue
+  const primaryColor = '#0f172a'; // Slate 900
+  const secondaryColor = '#0d9488'; // Teal 600
 
   return (
-    <div className="bg-gray-100 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="w-full mx-auto">
+    <div className="bg-minimal-dots py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Ambient glows */}
+      <div className="absolute top-10 left-10 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      
+      <div className="w-full mx-auto relative z-10">
         {/* Header */}
         <div className="lg:mb-16 mb-10 text-center">
           <h2
@@ -83,26 +87,25 @@ export default function HowWeWork() {
         </div>
 
         {/* Desktop Timeline */}
-        <div className="hidden lg:flex justify-between items-start mb-10">
+        <div className="hidden lg:flex justify-between items-start mb-12">
           {steps.map((step, index) => (
             <div
               key={index}
-              className="flex flex-col items-center text-center w-1/5 px-4 relative group"
+              className="flex flex-col items-center text-center w-1/5 px-3 relative group"
             >
               {/* Connector Line */}
               {index < steps.length - 1 && (
-                <div className="absolute top-12 left-1/2 w-full h-0.5">
+                <div className="absolute top-8 left-1/2 w-full h-[2px]">
                   <div
                     className="h-full w-full"
-                    style={{ backgroundColor: `${primaryColor}40` }}
+                    style={{ backgroundColor: `${primaryColor}25` }}
                   ></div>
                 </div>
               )}
 
               {/* Icon */}
               <div
-                className="bg-white p-4 rounded-full border-2 shadow-lg mb-4 relative z-10 group-hover:bg-blue-50 transition-all duration-300"
-                style={{ borderColor: primaryColor }}
+                className="w-16 h-16 bg-white rounded-2xl border border-gray-100 shadow-sm group-hover:shadow-lg mb-4 relative z-10 flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5"
               >
                 <div
                   className="transition-colors duration-300"
@@ -113,10 +116,10 @@ export default function HowWeWork() {
               </div>
 
               {/* Content */}
-              <h3 className="text-lg font-semibold mb-2" style={{ color: primaryColor }}>
+              <h3 className="text-sm lg:text-[15px] font-bold mb-1.5 text-gray-800 group-hover:text-[#13335b] transition-colors">
                 {step.title}
               </h3>
-              <p className="text-sm text-gray-600">{step.description}</p>
+              <p className="text-xs text-gray-500 leading-relaxed font-normal">{step.description}</p>
             </div>
           ))}
         </div>
@@ -157,20 +160,16 @@ export default function HowWeWork() {
         </div>
 
         {/* CTA */}
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <button
-            className="inline-flex items-center px-6 py-3 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
-            style={{
-              background: `linear-gradient(to right, ${primaryColor}, ${secondaryColor})`,
-            }}
-
+            className="inline-flex items-center gap-2 px-8 py-3.5 text-white font-semibold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all duration-200 bg-slate-900 hover:bg-slate-800 cursor-pointer"
             onClick={()=>navigate("/contact")}
           >
-            Schedule Your Visit
-            <Calendar className="ml-2" size={18} />
+            <span>Schedule Your Consultation</span>
+            <Calendar size={18} />
           </button>
-          <p className="mt-4 text-sm text-gray-500">
-            Experience the difference with Dr. Rahul Singh personalized care
+          <p className="mt-3 text-xs sm:text-sm text-slate-500">
+            Same-day appointments & second opinions available with Dr. Rahul Singh
           </p>
         </div>
       </div>

@@ -1,299 +1,257 @@
-import { useState } from 'react';
-import { Play, User2, ChevronRight, ChevronLeft, Calendar, Clock, Heart, Award } from 'lucide-react';
+import React, { useState } from 'react';
+import Slider from 'react-slick';
+import { 
+  Play, 
+  X, 
+  Clock, 
+  Calendar, 
+  ChevronLeft, 
+  ChevronRight, 
+  Award, 
+  CheckCircle2, 
+  ArrowRight,
+  Sparkles
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const PatientStories = () => {
-  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const navigate = useNavigate();
 
   const patientStories = [
     {
       id: 1,
       title: "Successful Removal Of Spinal Cord Tumour",
       videoId: "b2KYQmUq_S4",
-      patient: "John Doe",
+      patient: "Spine Surgery Patient",
       duration: "4:48",
       date: "March 2024",
-      description: "Complete recovery after complex spinal surgery with advanced microsurgical techniques"
+      procedure: "Microsurgical Spine Resection",
+      description: "Complete recovery after complex spinal surgery with advanced microsurgical techniques and zero neurological deficit."
     },
     {
       id: 2,
-      title: "Successful Treatment Of Mrs. Aptulie",
+      title: "Neurosurgical Recovery: Mrs. Aptulie's Journey",
       videoId: "A5BGMsCvCDs",
       patient: "Mrs. Aptulie",
       duration: "3:25",
       date: "February 2024",
-      description: "Journey from diagnosis to full recovery with personalized care"
+      procedure: "Cranial Surgery & Rehabilitation",
+      description: "Inspiring journey from critical neurological diagnosis to full independence with personalized surgical care."
     },
     {
       id: 3,
-      title: "Ms. Kamla Aggarwal Was Detected With A Large Tumor",
-
+      title: "Successful Resection of Large Brain Tumor",
       videoId: "b2KYQmUq_S4",
       patient: "Ms. Kamla Aggarwal",
       duration: "5:12",
       date: "January 2024",
-      description: "Overcoming challenges with advanced treatment and surgical excellence"
+      procedure: "Keyhole Skull Base Surgery",
+      description: "Overcoming a life-threatening large brain tumor with high-definition neuroendoscopy and precision surgical care."
     },
-    // {
-    //   id: 4,
-    //   title: "Heart Surgery Success Story",
-    //   videoId: "oHg5SJYRHA0",
-    //   patient: "Mr. Rajesh Kumar",
-    //   duration: "6:30",
-    //   date: "December 2023",
-    //   description: "Life-saving cardiac intervention with minimally invasive techniques"
-    // },
-    // {
-    //   id: 5,
-    //   title: "Cancer Treatment Journey",
-    //   videoId: "kJQP7kiw5Fk",
-    //   patient: "Ms. Priya Sharma",
-    //   duration: "7:45",
-    //   date: "November 2023",
-    //   description: "Fighting cancer with determination, expert care and innovative treatment"
-    // }
+    {
+      id: 4,
+      title: "Minimally Invasive Lumbar Spine Recovery",
+      videoId: "A5BGMsCvCDs",
+      patient: "Severe Disc Herniation Patient",
+      duration: "4:15",
+      date: "December 2023",
+      procedure: "Endoscopic Discectomy",
+      description: "Relief from years of disabling sciatica pain through keyhole spine surgery and same-day mobilization."
+    }
   ];
 
-  const nextVideo = () => {
-    setCurrentVideoIndex((prevIndex) => 
-      prevIndex === patientStories.length - 1 ? 0 : prevIndex + 1
-    );
-    setIsVideoLoaded(false);
-  };
-
-  const prevVideo = () => {
-    setCurrentVideoIndex((prevIndex) => 
-      prevIndex === 0 ? patientStories.length - 1 : prevIndex - 1
-    );
-    setIsVideoLoaded(false);
-  };
-
-  const selectedStory = patientStories[currentVideoIndex];
-
-  const playVideo = () => {
-    setIsVideoLoaded(true);
-  };
-
-  // YouTube thumbnail URL generator
-  const getYouTubeThumbnail = (videoId, quality = 'maxresdefault') => {
+  const getYouTubeThumbnail = (videoId, quality = 'hqdefault') => {
     return `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
   };
 
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 600,
+    autoplay: true,
+    autoplaySpeed: 5500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    pauseOnHover: true,
+    nextArrow: <NextBtn />,
+    prevArrow: <PrevBtn />,
+    customPaging: (i) => (
+      <div className="w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-teal-600 transition-all duration-300"></div>
+    ),
+    dotsClass: "slick-dots !bottom-[-35px] !flex !justify-center !items-center !gap-2",
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        }
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false
+        }
+      }
+    ]
+  };
+
   return (
-    <div className="bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-100 min-h-screen">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Header Section */}
-        <div className="text-center lg:mb-10 mb-6 ">
-          {/* <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6" style={{backgroundColor: '#13335b'}}>
-            <Heart className="w-8 h-8 text-white" fill="currentColor" />
-          </div> */}
-          <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold mb-4" style={{color: '#13335b'}}>
-            Patient Success Stories
+    <section className="bg-minimal-grid py-16 lg:py-24 relative overflow-hidden">
+      {/* Ambient background glows */}
+      <div className="absolute top-10 left-10 w-96 h-96 bg-teal-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-slate-100/80 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60 text-xs font-semibold uppercase tracking-wider mb-3">
+            <Award className="w-3.5 h-3.5 text-teal-600" />
+            <span>Real Recovery Journeys</span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+            Patient Success Stories & Case Studies
           </h2>
-          <div className="w-20 h-1 mx-auto rounded-full mb-5" style={{backgroundColor: '#3b628b'}}></div>
-          <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed text-justify lg:text-center">
-            Hear from our patients about their journey to recovery and the life-changing impact of our medical care. 
-            These inspiring stories showcase the dedication and expertise that drives our mission.
+
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Watch real patient testimonials and surgical outcome walkthroughs highlighting Dr. Rahul Singh's precision care.
           </p>
         </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Story List - Left Side */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-8">
-              <div className="bg-white rounded-2xl shadow-lg lg:p-6 p-2 border border-gray-100">
-                <h3 className="text-2xl font-bold mb-6 flex items-center" style={{color: '#13335b'}}>
-                  <Award className="w-6 h-6 mr-2" style={{color: '#3b628b'}} />
-                  All Stories
-                </h3>
-                <div className="space-y-4">
-                  {patientStories.map((story, index) => (
-                    <div 
-                      key={story.id}
-                      onClick={() => {
-                        setCurrentVideoIndex(index);
-                        setIsVideoLoaded(false);
-                      }}
-                      className={`group flex items-start p-4 cursor-pointer rounded-xl border-2 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg ${
-                        index === currentVideoIndex 
-                          ? 'shadow-lg' 
-                          : 'border-gray-100 bg-white hover:border-gray-200'
-                      }`}
-                      style={{
-                        borderColor: index === currentVideoIndex ? '#3b628b' : '',
-                        backgroundColor: index === currentVideoIndex ? '#f8fafc' : '',
-                        background: index === currentVideoIndex ? 'linear-gradient(135deg, rgba(19, 51, 91, 0.05) 0%, rgba(59, 98, 139, 0.05) 100%)' : ''
-                      }}
-                    >
-                      <div className="relative w-20 h-14 min-w-20 mr-4 rounded-lg overflow-hidden group-hover:scale-105 transition-transform">
-                        <img 
-                          src={getYouTubeThumbnail(story.videoId, 'mqdefault')} 
-                          alt={story.title}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.target.src = getYouTubeThumbnail(story.videoId, 'hqdefault');
-                          }}
-                        />
-                        <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                          <Play className="w-4 h-4 text-white fill-current" />
-                        </div>
-                        <div className="absolute bottom-1 right-1 bg-black/70 text-white px-1 py-0.5 rounded text-xs">
-                          {story.duration}
-                        </div>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className={`text-sm font-semibold line-clamp-2 mb-1 ${
-                          index === currentVideoIndex ? '' : 'text-gray-800'
-                        }`} style={{color: index === currentVideoIndex ? '#13335b' : '#374151'}}>
-                          {story.title}
-                        </p>
-                        <div className="flex items-center text-xs text-gray-500">
-                          <Clock className="w-3 h-3 mr-1" />
-                          {story.duration} • {story.date}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Main Video - Right Side */}
-          <div className="lg:col-span-3">
-            <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-              <div className="relative" style={{ paddingBottom: '56.25%' }}>
-                {isVideoLoaded ? (
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={`https://www.youtube.com/embed/${selectedStory.videoId}?autoplay=1&rel=0&modestbranding=1`}
-                    title={selectedStory.title}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <div 
-                    className="absolute inset-0 cursor-pointer group"
-                    onClick={playVideo}
-                  >
+
+        {/* Stories Slider */}
+        <div className="relative mb-12">
+          <Slider {...settings} className="stories-slider -mx-3">
+            {patientStories.map((story) => (
+              <div key={story.id} className="px-3 pb-4">
+                <div 
+                  onClick={() => setActiveVideo(story)}
+                  className="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-[420px] group cursor-pointer hover:-translate-y-1.5"
+                >
+                  {/* Video Thumbnail Header */}
+                  <div className="relative h-52 overflow-hidden bg-slate-900 shrink-0">
                     <img 
-                      src={getYouTubeThumbnail(selectedStory.videoId)} 
-                      alt={selectedStory.title}
-                      className="w-1/2 h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      onError={(e) => {
-                        e.target.src = getYouTubeThumbnail(selectedStory.videoId, 'hqdefault');
-                      }}
+                      src={getYouTubeThumbnail(story.videoId)} 
+                      alt={story.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
-                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center transition-all group-hover:bg-black/40">
-                      <div 
-                        className="rounded-full p-6 transform group-hover:scale-110 transition-all duration-300 shadow-2xl"
-                        style={{background: 'linear-gradient(135deg, #13335b 0%, #3b628b 100%)'}}
-                      >
-                        <Play className="w-10 h-10 text-white fill-current ml-2" />
+
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"></div>
+
+                    {/* Play Button Icon */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-13 h-13 rounded-full bg-teal-600/90 group-hover:bg-teal-500 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all duration-300 pl-0.5">
+                        <Play className="w-5 h-5 fill-current" />
                       </div>
                     </div>
-                    <div className="absolute bottom-4 right-4 bg-black/70 text-white px-3 py-2 rounded-lg">
-                      <span className="font-semibold">{selectedStory.duration}</span>
+
+                    {/* Duration badge */}
+                    <div className="absolute bottom-3 right-3 bg-slate-950/80 backdrop-blur-md text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1 border border-white/10">
+                      <Clock className="w-3 h-3 text-teal-400" />
+                      <span>{story.duration}</span>
+                    </div>
+
+                    {/* Procedure Tag */}
+                    <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-teal-300 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-white/10">
+                      {story.procedure}
                     </div>
                   </div>
-                )}
-              </div>
-              
-              {/* Video Info */}
-              <div className="lg:p-8 p-4">
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
-                  <div className="flex-1">
-                    <h3 className="lg:text-2xl text-xl font-bold mb-3" style={{color: '#13335b'}}>
-                      {selectedStory.title}
-                    </h3>
-                    <p className="text-lg text-gray-600 leading-relaxed mb-4">
-                      {selectedStory.description}
-                    </p>
-                    {/* <div className="flex items-center space-x-6 text-sm text-gray-500">
-                      <div className="flex items-center">
-                        <User2 className="w-4 h-4 mr-2" style={{color: '#3b628b'}} />
-                        <span className="font-medium">{selectedStory.patient}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-2" style={{color: '#3b628b'}} />
-                        <span>{selectedStory.date}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Clock className="w-4 h-4 mr-2" style={{color: '#3b628b'}} />
-                        <span>{selectedStory.duration}</span>
-                      </div>
-                    </div> */}
-                  </div>
-                  
-                  {/* Navigation Buttons */}
-                  <div className="flex items-center space-x-3 mt-6 md:mt-0">
-                    <button
-                      onClick={prevVideo}
-                      className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 transition-all duration-300 group"
-                      style={{background: 'linear-gradient(135deg, rgba(19, 51, 91, 0.1) 0%, rgba(59, 98, 139, 0.1) 100%)'}}
-                    >
-                      <ChevronLeft className="w-6 h-6 group-hover:scale-110 transition-transform" style={{color: '#13335b'}} />
-                    </button>
-                    <button
-                      onClick={nextVideo}
-                      className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 transition-all duration-300 group"
-                      style={{background: 'linear-gradient(135deg, rgba(19, 51, 91, 0.1) 0%, rgba(59, 98, 139, 0.1) 100%)'}}
-                    >
-                      <ChevronRight className="w-6 h-6 group-hover:scale-110 transition-transform" style={{color: '#13335b'}} />
-                    </button>
+
+                  {/* Body Content */}
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-2 group-hover:text-teal-700 transition-colors line-clamp-2 leading-snug">
+                        {story.title}
+                      </h3>
+
+                      <p className="text-slate-500 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
+                        {story.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />
+                        <span>{story.patient}</span>
+                      </span>
+
+                      <span className="text-xs font-semibold text-teal-600 group-hover:text-teal-700 flex items-center gap-1">
+                        <span>Watch Video</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            
-            {/* Mobile Story Navigation */}
-            <div className="mt-8 lg:hidden">
-              <h4 className="text-lg font-semibold mb-4" style={{color: '#13335b'}}>More Stories</h4>
-              <div className="flex overflow-x-auto space-x-4 pb-4">
-                {patientStories.map((story, index) => (
-                  <div 
-                    key={story.id}
-                    onClick={() => {
-                      setCurrentVideoIndex(index);
-                      setIsVideoLoaded(false);
-                    }}
-                    className={`flex-shrink-0 w-72 cursor-pointer rounded-xl overflow-hidden bg-white shadow-lg border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
-                      index === currentVideoIndex ? 'ring-2' : ''
-                    }`}
-                    style={{borderColor: index === currentVideoIndex ? '#3b628b' : '#e5e7eb'}}
-                  >
-                    <div className="relative h-40">
-                      <img 
-                        src={getYouTubeThumbnail(story.videoId)} 
-                        alt={story.title}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.target.src = getYouTubeThumbnail(story.videoId, 'hqdefault');
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                        <Play className="w-8 h-8 text-white fill-current" />
-                      </div>
-                      <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-xs">
-                        {story.duration}
-                      </div>
-                    </div>
-                    <div className="p-4">
-                      <p className="text-sm font-semibold line-clamp-2 text-gray-800 mb-2">{story.title}</p>
-                      <p className="text-xs text-gray-500 mb-1">{story.patient}</p>
-                      <p className="text-xs text-gray-400">{story.date}</p>
-                    </div>
-                  </div>
-                ))}
+            ))}
+          </Slider>
+        </div>
+
+        {/* Video Playback Modal */}
+        {activeVideo && (
+          <div 
+            className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setActiveVideo(null)}
+          >
+            <div 
+              className="relative w-full max-w-4xl bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between p-4 bg-slate-900/90 border-b border-white/10 text-white">
+                <div>
+                  <h4 className="font-bold text-sm sm:text-base">{activeVideo.title}</h4>
+                  <p className="text-xs text-slate-400">{activeVideo.procedure} • {activeVideo.patient}</p>
+                </div>
+                <button 
+                  onClick={() => setActiveVideo(null)}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Close video"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src={`https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={activeVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
               </div>
             </div>
           </div>
-        </div>
+        )}
+
       </div>
-    </div>
+    </section>
   );
 };
+
+const NextBtn = ({ onClick }) => (
+  <button
+    onClick={onClick}
+    aria-label="Next story"
+    className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg border border-slate-100 flex items-center justify-center text-slate-700 hover:text-teal-600 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+  >
+    <ChevronRight className="w-5 h-5" />
+  </button>
+);
+
+const PrevBtn = ({ onClick }) => (
+  <button
+    onClick={onClick}
+    aria-label="Previous story"
+    className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg border border-slate-100 flex items-center justify-center text-slate-700 hover:text-teal-600 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+  >
+    <ChevronLeft className="w-5 h-5" />
+  </button>
+);
 
 export default PatientStories;

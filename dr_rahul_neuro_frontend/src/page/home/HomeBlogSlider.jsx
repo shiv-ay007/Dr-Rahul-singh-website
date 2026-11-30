@@ -54,14 +54,20 @@ const HomeBlogSlider = () => {
     };
 
     return (
-        <section className="bg-gray-100 lg:py-16 py-10 px-4 sm:px-6 lg:px-8">
-            <div className="w-full mx-auto">
+        <section className="bg-minimal-mesh lg:py-16 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            {/* Ambient glows */}
+            <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-indigo-100/25 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            
+            <div className="w-full mx-auto relative z-10">
                 {/* Header */}
-                <div className="text-center lg:mb-12 mb-6">
-                    <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-gray-800 mb-3">Latest Blog Posts</h2>
-                    <div className="w-24 h-1 mx-auto rounded-full" style={{ backgroundColor: '#13335b' }}></div>
-                    <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
-                        Stay updated with the latest insights and expert advice on health and medical topics
+                <div className="text-center lg:mb-14 mb-8">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Health Knowledge & Insights
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-3 tracking-tight">Latest Neurosurgical Articles</h2>
+                    <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                        Stay informed with evidence-based insights, treatment guides, and expert medical advice from Dr. Rahul Singh.
                     </p>
                 </div>
 
@@ -71,14 +77,14 @@ const HomeBlogSlider = () => {
                         <div 
                             key={post.id} 
                             onClick={() => handleReadMore(post.slug)}
-                            className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden border border-gray-100 cursor-pointer"
+                            className="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 overflow-hidden border border-gray-100 hover:border-blue-100 cursor-pointer flex flex-col justify-between"
                         >
                             {/* Image Container */}
-                            <div className="relative h-56 overflow-hidden">
+                            <div className="relative h-52 overflow-hidden">
                                 <img
                                     src={post.imageUrl}
                                     alt={post.title}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                                 
                                 {/* Gradient Overlay */}
@@ -87,8 +93,7 @@ const HomeBlogSlider = () => {
                                 {/* Category Badge */}
                                 <div className="absolute top-4 left-4">
                                     <div 
-                                        className="flex items-center gap-1 px-3 py-1.5 rounded-full text-white text-xs font-medium backdrop-blur-sm"
-                                        style={{ backgroundColor: 'rgba(19, 51, 91, 0.9)' }}
+                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-white text-[11px] font-medium backdrop-blur-md bg-slate-900/85 border border-white/20"
                                     >
                                         <Tag size={12} />
                                         {post.category}
@@ -98,8 +103,7 @@ const HomeBlogSlider = () => {
                                 {/* Date Badge */}
                                 <div className="absolute bottom-4 right-4">
                                     <div 
-                                        className="flex items-center gap-1 px-3 py-1.5 rounded-full text-white text-xs font-medium backdrop-blur-sm"
-                                        style={{ backgroundColor: 'rgba(59, 98, 139, 0.9)' }}
+                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-white text-[11px] font-medium backdrop-blur-md bg-slate-900/85 border border-white/20"
                                     >
                                         <Calendar size={12} />
                                         {formatDate(post.updatedAt)}
@@ -108,29 +112,28 @@ const HomeBlogSlider = () => {
                             </div>
 
                             {/* Content Container */}
-                            <div className="lg:p-6 p-2">
-                                {/* Title */}
-                                <h3 className="text-xl font-bold text-gray-800 mb-3 leading-tight group-hover:text-[#13335b] transition-colors duration-300">
-                                    {post.title}
-                                </h3>
+                            <div className="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    {/* Title */}
+                                    <h3 className="text-lg font-bold text-slate-900 mb-2.5 leading-snug group-hover:text-teal-700 transition-colors duration-200">
+                                        {post.title}
+                                    </h3>
 
-                                {/* Description */}
-                                <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                                    {post.description}
-                                </p>
+                                    {/* Description */}
+                                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mb-6 line-clamp-3">
+                                        {post.description}
+                                    </p>
+                                </div>
 
                                 {/* Read More Button */}
                                 <button
                                     onClick={(e) => { e.stopPropagation(); handleReadMore(post.slug); }}
-                                    className="group/btn w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 cursor-pointer"
-                                    style={{ 
-                                        background: 'linear-gradient(135deg, #13335b 0%, #3b628b 100%)',
-                                    }}
+                                    className="group/btn w-full flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-medium text-xs sm:text-sm text-teal-800 bg-teal-50 hover:bg-teal-600 hover:text-white transition-all duration-200 border border-teal-200/60 cursor-pointer shadow-xs"
                                 >
-                                    <span>Read More</span>
+                                    <span>Read Full Article</span>
                                     <ArrowRight 
-                                        size={16} 
-                                        className="transition-transform duration-300 group-hover/btn:translate-x-1" 
+                                        size={14} 
+                                        className="transition-transform duration-200 group-hover/btn:translate-x-1" 
                                     />
                                 </button>
                             </div>
