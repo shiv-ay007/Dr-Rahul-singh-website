@@ -53,7 +53,7 @@ const CTA = () => {
         >
           <button
             className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#2DBED1] to-[#1e2c49] cursor-pointer hover:bg-pink-600 text-white py-3 px-8 rounded-full transition duration-300 text-lg font-medium"
-            onClick={() => navigate("/appoitment")}
+            onClick={() => navigate("/contact")}
           >
             <FaCalendarAlt className="text-white" />
             Book Appointment

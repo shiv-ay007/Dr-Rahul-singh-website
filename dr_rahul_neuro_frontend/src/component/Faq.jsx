@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, User, MapPin, Calendar, Award, Brain, Stethoscope, Clock, Shield, Star, Users, HeartHandshake } from 'lucide-react';
 
 const DrRahulSinghFAQ = () => {
   const [openFAQ, setOpenFAQ] = useState(null);
+  const navigate = useNavigate();
 
   const toggleFAQ = (index) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -223,12 +225,18 @@ const DrRahulSinghFAQ = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-6 justify-center mb-10">
-                <button className="group relative overflow-hidden bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                <button 
+                  onClick={() => navigate("/contact")}
+                  className="group relative overflow-hidden bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                >
                   <Calendar className="w-5 h-5 inline mr-2" />
                   <span className="relative z-10">Book Appointment</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                 </button>
-                <button className="group relative overflow-hidden border-2 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                <button 
+                  onClick={() => navigate("/contact")}
+                  className="group relative overflow-hidden border-2 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer"
+                >
                   <Shield className="w-5 h-5 inline mr-2" />
                   <span className="relative z-10">Emergency Contact</span>
                   <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
