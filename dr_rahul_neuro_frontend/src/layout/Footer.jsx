@@ -12,7 +12,7 @@ import {
   Clock,
   Star
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import codecrafterLogo from '../assets/codecrafter-logo.webp';
 
 export default function Footer() {
@@ -38,11 +38,11 @@ export default function Footer() {
               </h2>
 
               {/* Logo placeholder */}
-              <div className="mb-6 p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
+              <NavLink to="/" className="block mb-6 p-4 bg-white/10 hover:bg-white/15 backdrop-blur-sm rounded-xl border border-white/20 transition-all cursor-pointer">
                 <div className="h-12 bg-white/20 rounded-lg flex items-center justify-center text-white font-bold">
                   Dr. Rahul Singh
                 </div>
-              </div>
+              </NavLink>
 
               <p className="text-gray-200 text-sm leading-relaxed">
                 Providing specialized neurosurgical care with advanced techniques and compassionate service for all patients.
@@ -86,20 +86,21 @@ export default function Footer() {
                 { label: "Photo Gallery", link: "/gallery/photos" },
                 { label: "Video Gallery", link: "/gallery/videos" },
                 { label: "Blog", link: "/blog" },
-
                 { label: "Testimonial", link: "/testimonials" },
                 { label: "Contact Us", link: "/contact" },
-
-
               ].map((item, index) => (
                 <li key={index} className="group">
-                  <a
-                    href={item.link}
-                    className="flex items-center text-gray-200 hover:text-white transition-all duration-300 hover:translate-x-2"
+                  <NavLink
+                    to={item.link}
+                    className={({ isActive }) =>
+                      `flex items-center text-gray-200 hover:text-white transition-all duration-300 hover:translate-x-2 cursor-pointer ${
+                        isActive ? 'text-white font-semibold' : ''
+                      }`
+                    }
                   >
                     <div className="w-2 h-2 bg-white rounded-full mr-3 group-hover:scale-125 transition-transform"></div>
                     <span className="text-sm">{item.label}</span>
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>

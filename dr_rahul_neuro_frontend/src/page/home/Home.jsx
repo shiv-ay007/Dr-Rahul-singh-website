@@ -23,14 +23,14 @@ const Home = () => {
       <AboutDoctor />
       <TreatmentSection />
       <ClinicStats />
-      {/* <CTA/> */}
+      <CTA/>
       <WhyChooseUs />
       <Testinomial/>
       <HomeGallery />
       <HowWeWork />
       <AppointmentCard />
       <PatientStories />
-      {/* <DrRahulSinghFAQ/> */}
+      <DrRahulSinghFAQ/>
       <HomeBlogSlider />
     </div>
   )

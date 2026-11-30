@@ -112,14 +112,6 @@ export default function HowWeWork() {
                 </div>
               </div>
 
-              {/* Step number */}
-              <div
-                className="absolute -top-3 -right-3 text-white text-xs font-bold rounded-full w-8 h-8 flex items-center justify-center z-20"
-                style={{ backgroundColor: secondaryColor }}
-              >
-                {step.number}
-              </div>
-
               {/* Content */}
               <h3 className="text-lg font-semibold mb-2" style={{ color: primaryColor }}>
                 {step.title}
@@ -143,12 +135,6 @@ export default function HowWeWork() {
                     style={{ backgroundColor: `${primaryColor}15` }}
                   >
                     <div style={{ color: primaryColor }}>{step.icon}</div>
-                    <div
-                      className="absolute -top-2 -right-2 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center"
-                      style={{ backgroundColor: secondaryColor }}
-                    >
-                      {step.number}
-                    </div>
                   </div>
                   <h3 className="text-lg font-semibold" style={{ color: secondaryColor }}>
                     {step.title}
