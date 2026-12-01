@@ -5,10 +5,8 @@ import {
   ChevronRight, 
   Calendar, 
   Phone, 
-  ShieldCheck, 
   Award, 
   Activity, 
-  CheckCircle2, 
   ArrowRight,
   Brain,
   Stethoscope
@@ -112,7 +110,7 @@ const BannerSlider = () => {
         {slides.map((slide) => (
           <div key={slide.id} className="relative outline-none">
             {/* Background Image Container */}
-            <div className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex items-center">
+            <div className="relative min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] flex items-center">
               <img
                 src={slide.image}
                 alt={slide.title}
@@ -120,44 +118,25 @@ const BannerSlider = () => {
                 loading="eager"
               />
 
-              {/* Sophisticated Dual Gradient Overlay (Slate / Charcoal Luxury) */}
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/30"></div>
+              {/* Sophisticated Minimal Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/70 to-slate-950/25"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/20"></div>
 
               {/* Foreground Content */}
-              <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <div className="max-w-2xl lg:max-w-3xl space-y-5">
-                  {/* Doctor Credential Badge */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/15 backdrop-blur-md border border-teal-400/30 text-teal-300 text-xs font-semibold tracking-wide uppercase">
-                    <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
-                    <span>{slide.badge}</span>
-                  </div>
-
+              <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+                <div className="max-w-2xl space-y-5">
                   {/* Main Headline */}
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.18] sm:leading-[1.15]">
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.16]">
                     {slide.title}
                   </h1>
 
                   {/* Subtitle */}
-                  <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed font-light max-w-2xl">
+                  <p className="text-slate-200/90 text-sm sm:text-base lg:text-lg leading-relaxed font-light max-w-xl">
                     {slide.subtitle}
                   </p>
 
-                  {/* Key Highlights / Badges */}
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    {slide.highlights.map((highlight, hIdx) => (
-                      <span 
-                        key={hIdx} 
-                        className="inline-flex items-center gap-1.5 text-xs text-slate-200 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/10"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                        <span>{highlight}</span>
-                      </span>
-                    ))}
-                  </div>
-
                   {/* CTA Buttons */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-3">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                     <button
                       onClick={() => navigate(slide.primaryLink)}
                       className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-teal-500/25 transition-all duration-200 cursor-pointer"

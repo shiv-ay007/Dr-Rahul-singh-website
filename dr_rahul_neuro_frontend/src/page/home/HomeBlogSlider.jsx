@@ -54,10 +54,10 @@ const HomeBlogSlider = () => {
     };
 
     return (
-        <section className="bg-minimal-mesh lg:py-16 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-            {/* Ambient glows */}
-            <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
-            <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-indigo-100/25 rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <section className="bg-minimal-rings lg:py-16 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            {/* Ambient soft mint glows */}
+            <div className="absolute -top-20 -right-20 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
             
             <div className="w-full mx-auto relative z-10">
                 {/* Header */}
@@ -77,7 +77,7 @@ const HomeBlogSlider = () => {
                         <div 
                             key={post.id} 
                             onClick={() => handleReadMore(post.slug)}
-                            className="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 overflow-hidden border border-gray-100 hover:border-blue-100 cursor-pointer flex flex-col justify-between"
+                            className="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 overflow-hidden border border-teal-100/70 hover:border-teal-300 cursor-pointer flex flex-col justify-between"
                         >
                             {/* Image Container */}
                             <div className="relative h-52 overflow-hidden">

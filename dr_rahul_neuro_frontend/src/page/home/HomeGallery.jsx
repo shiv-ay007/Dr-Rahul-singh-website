@@ -94,10 +94,10 @@ const HomeGallery = () => {
     }, [galleryItems.length]);
 
     return (
-        <div className="bg-minimal-grid py-16 lg:py-20 w-full relative overflow-hidden">
-            {/* Ambient glows */}
-            <div className="absolute top-0 right-1/4 w-80 h-80 bg-blue-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
-            <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <div className="bg-minimal-rings py-16 lg:py-20 w-full relative overflow-hidden">
+            {/* Ambient soft mint glows */}
+            <div className="absolute top-0 right-1/4 w-80 h-80 bg-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+            <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
             
             {/* Full width container */}
             <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">

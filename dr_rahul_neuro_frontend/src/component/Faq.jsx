@@ -44,10 +44,10 @@ const DrRahulSinghFAQ = () => {
   ];
 
   return (
-    <div className="bg-minimal-grid py-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Ambient glows */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-100/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div className="bg-minimal-mesh py-16 lg:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Ambient soft mint glows */}
+      <div className="absolute top-10 right-10 w-96 h-96 bg-teal-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
       <div className="w-full mx-auto relative z-10">
         {/* Header Section */}
@@ -97,15 +97,15 @@ const DrRahulSinghFAQ = () => {
         </div> */}
 
         {/* FAQ Section with Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left Side - FAQ */}
           <div className="space-y-6">
             <div className="text-center lg:text-left mb-10">
-              <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-blue-900 bg-clip-text text-transparent mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4 tracking-tight">
                 Frequently Asked Questions
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full mx-auto lg:mx-0"></div>
-              <p className="text-gray-600 mt-4 text-lg">
+              <div className="w-24 h-1 bg-gradient-to-r from-teal-600 to-slate-900 rounded-full mx-auto lg:mx-0"></div>
+              <p className="text-slate-600 mt-4 text-base sm:text-lg">
                 Get answers to common questions about Dr. Singh's neurosurgical practice
               </p>
             </div>
@@ -116,26 +116,26 @@ const DrRahulSinghFAQ = () => {
                   key={index}
                   className="group relative"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl transform scale-0 group-hover:scale-100 transition-transform duration-300 opacity-0 group-hover:opacity-100 blur-sm"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-teal-50 to-emerald-50 rounded-xl transform scale-0 group-hover:scale-100 transition-transform duration-300 opacity-0 group-hover:opacity-100 blur-sm"></div>
                   
-                  <div className="relative border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-blue-300 bg-white backdrop-blur-sm">
+                  <div className="relative border border-slate-200/80 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-teal-300 bg-white backdrop-blur-sm">
                     <button
                       onClick={() => toggleFAQ(index)}
-                      className="w-full px-6 py-4 text-left flex items-center justify-between bg-gradient-to-r from-gray-50 to-white hover:from-blue-50 hover:to-indigo-50 transition-all duration-300"
+                      className="w-full px-6 py-4 text-left flex items-center justify-between bg-gradient-to-r from-slate-50/60 to-white hover:from-teal-50/70 hover:to-emerald-50/50 transition-all duration-300"
                     >
                       <div className="flex items-center pr-4">
-                        <div className="flex-shrink-0 mr-4 p-2.5 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-all duration-300 border border-gray-100">
+                        <div className="flex-shrink-0 mr-4 p-2.5 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-all duration-300 border border-slate-100">
                           {faq.icon}
                         </div>
-                        <span className="text-base font-semibold text-gray-900 group-hover:text-blue-900 transition-colors duration-300">
+                        <span className="text-base font-semibold text-slate-900 group-hover:text-teal-800 transition-colors duration-300">
                           {faq.question}
                         </span>
                       </div>
-                      <div className="flex-shrink-0 p-2 bg-blue-50 rounded-full group-hover:bg-blue-100 transition-all duration-300">
+                      <div className="flex-shrink-0 p-2 bg-teal-50 rounded-full group-hover:bg-teal-100 transition-all duration-300">
                         {openFAQ === index ? (
-                          <ChevronUp className="w-5 h-5 text-blue-600 transform group-hover:scale-110 transition-transform duration-300" />
+                          <ChevronUp className="w-5 h-5 text-teal-600 transform group-hover:scale-110 transition-transform duration-300" />
                         ) : (
-                          <ChevronDown className="w-5 h-5 text-blue-600 transform group-hover:scale-110 transition-transform duration-300" />
+                          <ChevronDown className="w-5 h-5 text-teal-600 transform group-hover:scale-110 transition-transform duration-300" />
                         )}
                       </div>
                     </button>

@@ -8,8 +8,7 @@ import {
   Clock, 
   Calendar,
   Camera, 
-  Video, 
-  ArrowRight
+  Video
 } from 'lucide-react';
 import AppointmentModal2 from '../component/AppointmentModal2';
 import logo from '../assets/logo1.png';
@@ -257,17 +256,6 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Desktop Right CTA: Consult Now Button */}
-          <div className="hidden lg:flex items-center shrink-0 ml-2">
-            <button
-              onClick={() => navigate("/contact")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap"
-            >
-              <span>Consult Now</span>
-              <ArrowRight className="w-3.5 h-3.5 text-teal-400" />
-            </button>
-          </div>
-
           {/* Mobile Menu Toggle Button */}
           <div className="lg:hidden flex items-center gap-2">
             <a 
@@ -406,19 +394,6 @@ export default function Header() {
               >
                 Contact Us
               </Link>
-
-              <div className="pt-3 mt-2 border-t border-slate-100">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    navigate("/contact");
-                  }}
-                  className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-center rounded-xl text-sm transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <span>Consult Now</span>
-                  <ArrowRight className="w-4 h-4 text-teal-400" />
-                </button>
-              </div>
             </div>
           </div>
         )}

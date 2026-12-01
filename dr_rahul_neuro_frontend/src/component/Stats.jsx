@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Users, Clock, Award, Activity, HeartPulse, CheckCircle2 } from "lucide-react";
+import { Users, Clock, Activity, HeartPulse, CheckCircle2 } from "lucide-react";
 
 // Smooth Counting Animation Component
 const Counter = ({ end, duration = 2000, suffix = "+" }) => {
@@ -18,7 +18,6 @@ const Counter = ({ end, duration = 2000, suffix = "+" }) => {
             if (!startTime) startTime = currentTime;
             const progress = Math.min((currentTime - startTime) / duration, 1);
 
-            // Smooth ease-out cubic curve
             const easeOut = 1 - Math.pow(1 - progress, 3);
             setCount(Math.floor(easeOut * end));
 
@@ -47,7 +46,7 @@ const Counter = ({ end, duration = 2000, suffix = "+" }) => {
 
   return (
     <span ref={elementRef}>
-      {count}
+      {count.toLocaleString()}
       {suffix}
     </span>
   );
@@ -57,84 +56,100 @@ const ClinicStats = () => {
   const stats = [
     {
       id: 1,
-      icon: <Users className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      icon: <Users className="text-teal-700 h-5 w-5 sm:h-6 sm:w-6" />,
       end: 10000,
       duration: 2200,
-      suffix: "+",
-      label: "PATIENTS CONSULTED",
-      numberColor: "text-white",
+      prefix: "+",
+      suffix: "",
+      title: "Patients Consulted",
+      subtitle: "Compassionate brain & spine care",
     },
     {
       id: 2,
-      icon: <Clock className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      icon: <Clock className="text-teal-700 h-5 w-5 sm:h-6 sm:w-6" />,
       end: 15,
       duration: 1500,
-      suffix: "+",
-      label: "YEARS EXPERIENCE",
-      numberColor: "text-teal-400",
+      prefix: "+",
+      suffix: "",
+      title: "Years Experience",
+      subtitle: "Dedicated neurosurgical excellence",
     },
     {
       id: 3,
-      icon: <Activity className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      icon: <Activity className="text-teal-700 h-5 w-5 sm:h-6 sm:w-6" />,
       end: 2500,
       duration: 2000,
-      suffix: "+",
-      label: "SUCCESSFUL SURGERIES",
-      numberColor: "text-white",
+      prefix: "+",
+      suffix: "",
+      title: "Successful Surgeries",
+      subtitle: "Precision micro-neurosurgery",
     },
     {
       id: 4,
-      icon: <CheckCircle2 className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      icon: <CheckCircle2 className="text-teal-700 h-5 w-5 sm:h-6 sm:w-6" />,
       end: 98,
       duration: 1800,
+      prefix: "",
       suffix: "%",
-      label: "SATISFACTION RATE",
-      numberColor: "text-teal-400",
+      title: "Satisfaction Rate",
+      subtitle: "Verified patient recovery trust",
     },
     {
       id: 5,
-      icon: <HeartPulse className="text-teal-600 h-6 w-6 sm:h-7 sm:w-7" />,
+      icon: <HeartPulse className="text-teal-700 h-5 w-5 sm:h-6 sm:w-6" />,
       end: 24,
       duration: 1200,
+      prefix: "",
       suffix: "/7",
-      label: "EMERGENCY NEURO CARE",
-      numberColor: "text-white",
-      hiddenOnMobile: false,
+      title: "Emergency Neuro Care",
+      subtitle: "Rapid trauma & critical response",
     },
   ];
 
   return (
-    <section className="py-14 lg:py-18 relative overflow-hidden bg-slate-900 border-y border-slate-800">
-      {/* Subtle ambient glows */}
-      <div className="absolute top-0 right-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <section className="py-16 lg:py-20 relative overflow-hidden bg-minimal-rings border-y border-teal-100/70">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 text-center w-full">
+        {/* Centered Header Matching Clean Mint Aesthetic */}
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-14">
+          <div className="inline-flex items-center gap-3 text-teal-700 text-xs font-bold uppercase tracking-[0.18em] mb-3">
+            <span className="w-8 h-[1.5px] bg-teal-600/60"></span>
+            <span>Our Track Record of Success</span>
+            <span className="w-8 h-[1.5px] bg-teal-600/60"></span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-3 leading-tight tracking-tight">
+            Thousands of happy patients and years of trusted neurosurgical experience.
+          </h2>
+
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Delivering evidence-based brain and spine surgery with ethical care, precision diagnostics, and faster recovery.
+          </p>
+        </div>
+
+        {/* Stats Row */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
           {stats.map((item) => (
             <div
               key={item.id}
-              className={`p-3 group hover:transform hover:-translate-y-1 transition-all duration-300 cursor-pointer ${
-                item.hiddenOnMobile ? "hidden md:block" : ""
-              }`}
+              className="flex items-start gap-3.5 group p-3 rounded-2xl hover:bg-white/60 transition-all duration-300"
             >
-              {/* Icon Container */}
-              <div className="mb-4 flex justify-center">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 group-hover:scale-110 group-hover:bg-white/15 transition-all duration-300">
-                  {item.icon}
+              {/* Soft White Circular Icon */}
+              <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-teal-100/80 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-teal-300 transition-all duration-300">
+                {item.icon}
+              </div>
+
+              {/* Number & Copy */}
+              <div>
+                <div className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-none mb-1">
+                  {item.prefix}
+                  <Counter end={item.end} duration={item.duration} suffix={item.suffix} />
                 </div>
-              </div>
-
-              {/* Animated Counting Number */}
-              <div
-                className={`${item.numberColor} lg:text-3xl sm:text-2xl text-xl font-bold mb-1 tracking-tight transition-colors duration-300`}
-              >
-                <Counter end={item.end} duration={item.duration} suffix={item.suffix} />
-              </div>
-
-              {/* Stat Label */}
-              <div className="text-slate-400 font-medium text-[11px] sm:text-xs tracking-wider uppercase">
-                {item.label}
+                <div className="text-xs sm:text-sm font-bold text-slate-800 mb-0.5">
+                  {item.title}
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-500 leading-snug">
+                  {item.subtitle}
+                </p>
               </div>
             </div>
           ))}

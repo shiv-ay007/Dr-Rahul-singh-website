@@ -25,9 +25,9 @@ const AboutDoctor = () => {
 
   return (
     <div className="w-full py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-minimal-mesh relative overflow-hidden">
-      {/* Ambient background accents */}
-      <div className="absolute top-0 right-10 w-96 h-96 bg-blue-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      {/* Ambient soft mint background accents */}
+      <div className="absolute top-0 right-10 w-96 h-96 bg-teal-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-0 left-10 w-96 h-96 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Main Content Container */}

@@ -61,10 +61,10 @@ export default function HowWeWork() {
   const secondaryColor = '#0d9488'; // Teal 600
 
   return (
-    <div className="bg-minimal-dots py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Ambient glows */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div className="bg-minimal-mesh py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Ambient soft mint glows */}
+      <div className="absolute top-10 left-10 w-96 h-96 bg-teal-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
       <div className="w-full mx-auto relative z-10">
         {/* Header */}

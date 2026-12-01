@@ -100,10 +100,10 @@ const PatientStories = () => {
   };
 
   return (
-    <section className="bg-minimal-grid py-16 lg:py-24 relative overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-teal-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-slate-100/80 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <section className="bg-minimal-mint py-16 lg:py-24 relative overflow-hidden">
+      {/* Ambient soft mint background glows */}
+      <div className="absolute top-10 left-10 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

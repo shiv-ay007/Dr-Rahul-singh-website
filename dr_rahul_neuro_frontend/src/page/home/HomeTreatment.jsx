@@ -44,9 +44,9 @@ export default function ServiceSection() {
 
   return (
     <section className="w-full bg-minimal-grid py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Background ambient orbs */}
-      <div className="absolute -top-16 -right-16 w-80 h-80 bg-teal-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      {/* Background ambient soft mint orbs */}
+      <div className="absolute -top-16 -right-16 w-80 h-80 bg-teal-100/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-emerald-100/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
       <div className="w-full max-w-7xl mx-auto relative z-10">
         {/* Header Section */}

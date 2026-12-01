@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Calendar, MessageCircle } from 'lucide-react';
+import { Phone, Calendar } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,21 +12,8 @@ const QuickContactCTA = () => {
 
   return (
     <>
-      {/* Desktop & Tablet Floating Quick Action Buttons (Bottom Left) */}
-      <div className="fixed bottom-6 left-6 z-40 hidden sm:flex flex-col gap-3">
-        {/* Direct Call Button */}
-        <a
-          href={`tel:${phoneNumber}`}
-          aria-label="Call Doctor"
-          className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 text-white shadow-xl hover:bg-slate-800 transition-all duration-300 hover:scale-110 active:scale-95 border border-white/20"
-        >
-          <Phone className="w-5 h-5 text-teal-400 group-hover:animate-bounce" />
-          <span className="absolute left-14 whitespace-nowrap bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none border border-slate-700">
-            Call Clinic: +91 8400136465
-          </span>
-        </a>
-
-        {/* WhatsApp Button with Glow Pulse */}
+      {/* Desktop & Tablet Floating WhatsApp Button (Bottom Left) */}
+      <div className="fixed bottom-6 left-6 z-40 hidden sm:flex">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -38,6 +25,21 @@ const QuickContactCTA = () => {
           <FaWhatsapp className="w-6 h-6 relative z-10" />
           <span className="absolute left-14 whitespace-nowrap bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none border border-slate-700">
             Chat on WhatsApp
+          </span>
+        </a>
+      </div>
+
+      {/* Desktop & Tablet Floating Direct Call Button (Bottom Right) */}
+      <div className="fixed bottom-6 right-6 z-40 hidden sm:flex">
+        <a
+          href={`tel:${phoneNumber}`}
+          aria-label="Call Doctor"
+          className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 text-white shadow-xl hover:bg-slate-800 transition-all duration-300 hover:scale-110 active:scale-95 border border-white/20 shadow-teal-500/20"
+        >
+          <span className="absolute inset-0 rounded-full bg-teal-500 animate-ping opacity-30"></span>
+          <Phone className="w-5 h-5 text-teal-400 relative z-10 group-hover:animate-bounce" />
+          <span className="absolute right-14 whitespace-nowrap bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none border border-slate-700">
+            Call Clinic: +91 8400136465
           </span>
         </a>
       </div>

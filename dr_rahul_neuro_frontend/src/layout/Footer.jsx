@@ -26,8 +26,8 @@ export default function Footer() {
       <div className="h-1 bg-gradient-to-r from-teal-500 via-neutral-700 to-teal-500"></div>
 
       {/* Main Footer Container */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-5 lg:pt-12 lg:pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
 
           {/* Column 1: Doctor Profile & Brand */}
           <div className="space-y-6">
@@ -211,23 +211,29 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Bar: Copyright & Powered by Code Crafter */}
-        <div className="border-t border-neutral-900 mt-14 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {year} Dr. Rahul Singh Neurosurgeon. All rights reserved.</p>
+        {/* Bottom Bar: Copyright & Centered White Powered By */}
+        <div className="border-t border-neutral-900 mt-8 pt-4 grid grid-cols-1 md:grid-cols-3 items-center gap-3 text-xs text-slate-400">
+          <p className="text-center md:text-left">
+            © {year} Dr. Rahul Singh Neurosurgeon. All rights reserved.
+          </p>
 
-          <a 
-            href="https://codecrafter.co.in" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors group"
-          >
-            <span>Powered by:</span>
-            <img 
-              src={codecrafterLogo} 
-              alt="Code Crafter" 
-              className="h-5 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity" 
-            />
-          </a>
+          <div className="flex justify-center">
+            <a 
+              href="https://codecrafter.co.in" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors group"
+            >
+              <span className="font-medium">Powered by:</span>
+              <img 
+                src={codecrafterLogo} 
+                alt="Code Crafter" 
+                className="h-8 sm:h-9 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity" 
+              />
+            </a>
+          </div>
+
+          <div className="hidden md:block"></div>
         </div>
       </div>
     </footer>

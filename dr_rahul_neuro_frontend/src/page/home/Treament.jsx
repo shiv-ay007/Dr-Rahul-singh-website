@@ -43,10 +43,10 @@ const InfoCards = () => {
   ];
 
   return (
-    <section className="overflow-hidden bg-minimal-dots relative py-12 lg:py-16">
-      {/* Ambient decorative soft glows */}
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-teal-50/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <section className="overflow-hidden bg-minimal-mint relative py-12 lg:py-16">
+      {/* Ambient decorative soft mint glows */}
+      <div className="absolute -top-20 -right-20 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Cards grid */}
