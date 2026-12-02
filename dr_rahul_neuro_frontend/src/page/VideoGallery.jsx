@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Play, X, Clock, Video, Sparkles, Filter } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import Breadcrumb from '../component/Breadcrumb';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, X, Clock, Video, Camera, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import Breadcrumb from "../component/Breadcrumb";
+import CTA from "../component/CTA";
 
 const videoList = [
   {
@@ -10,7 +12,8 @@ const videoList = [
     category: "Spine Surgery",
     videoId: "b2KYQmUq_S4",
     duration: "4:48",
-    description: "Complete recovery after complex spinal surgery with advanced microsurgical techniques by Dr. Rahul Singh.",
+    description:
+      "Complete recovery after complex spinal surgery with advanced microsurgical techniques by Dr. Rahul Singh.",
   },
   {
     id: 2,
@@ -18,7 +21,8 @@ const videoList = [
     category: "Brain Surgery",
     videoId: "A5BGMsCvCDs",
     duration: "3:25",
-    description: "Patient journey from diagnosis to full recovery with personalized neurosurgical care and rehabilitation.",
+    description:
+      "Patient journey from diagnosis to full recovery with personalized neurosurgical care and rehabilitation.",
   },
   {
     id: 3,
@@ -26,7 +30,8 @@ const videoList = [
     category: "Brain Surgery",
     videoId: "b2KYQmUq_S4",
     duration: "5:12",
-    description: "Overcoming complex neurosurgical challenges with advanced treatment, navigation, and surgical excellence.",
+    description:
+      "Overcoming complex neurosurgical challenges with advanced treatment, navigation, and surgical excellence.",
   },
   {
     id: 4,
@@ -34,7 +39,8 @@ const videoList = [
     category: "Neuroendoscopy",
     videoId: "A5BGMsCvCDs",
     duration: "4:15",
-    description: "Overview of advanced neuroendoscopic approaches for minimal scarring, reduced pain, and faster recovery.",
+    description:
+      "Overview of advanced neuroendoscopic approaches for minimal scarring, reduced pain, and faster recovery.",
   },
   {
     id: 5,
@@ -42,7 +48,8 @@ const videoList = [
     category: "Spine Surgery",
     videoId: "b2KYQmUq_S4",
     duration: "6:20",
-    description: "Step-by-step patient walkthrough explaining endoscopic spine decompression and lifestyle restoration.",
+    description:
+      "Step-by-step patient walkthrough explaining endoscopic spine decompression and lifestyle restoration.",
   },
   {
     id: 6,
@@ -50,11 +57,18 @@ const videoList = [
     category: "Pediatric",
     videoId: "A5BGMsCvCDs",
     duration: "3:50",
-    description: "Dedicated surgical care for children with congenital neurological conditions and hydrocephalus.",
+    description:
+      "Dedicated surgical care for children with congenital neurological conditions and hydrocephalus.",
   },
 ];
 
-const categories = ["All", "Brain Surgery", "Spine Surgery", "Neuroendoscopy", "Pediatric"];
+const categories = [
+  "All",
+  "Brain Surgery",
+  "Spine Surgery",
+  "Neuroendoscopy",
+  "Pediatric",
+];
 
 const VideoGallery = () => {
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -64,14 +78,17 @@ const VideoGallery = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const filteredVideos = activeCategory === "All"
-    ? videoList
-    : videoList.filter((v) => v.category === activeCategory);
+  const filteredVideos =
+    activeCategory === "All"
+      ? videoList
+      : videoList.filter((v) => v.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white text-slate-800">
       <Breadcrumb
         title="Video Gallery"
+        bgImage="https://www.drrahulneurosurgeon.com/Content/assets/slider/banner-1.jpg"
+        bgPosition="center 25%"
         items={[
           { label: "Home", link: "/" },
           { label: "Gallery", link: "/gallery/photos" },
@@ -79,115 +96,148 @@ const VideoGallery = () => {
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Navigation Tabs between Photos and Videos */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white p-1.5 rounded-2xl shadow-md border border-gray-100">
-            <Link
-              to="/gallery/photos"
-              className="px-6 py-2.5 rounded-xl font-semibold text-sm text-gray-600 hover:text-[#13335b] transition-all"
-            >
-              Photo Gallery
-            </Link>
-            <Link
-              to="/gallery/videos"
-              className="px-6 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#13335b] to-[#3b628b] text-white shadow-md transition-all flex items-center space-x-2"
-            >
-              <Video className="w-4 h-4 mr-1.5" />
-              <span>Video Gallery</span>
-            </Link>
+      <section className="w-full bg-minimal-rings py-14 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-teal-100/70">
+        <div className="max-w-7xl mx-auto">
+          {/* Navigation Tabs */}
+          <div className="flex flex-col items-center text-center mb-8">
+            <div className="inline-flex bg-white/95 p-1.5 rounded-2xl shadow-sm border border-teal-100/80">
+              <Link
+                to="/gallery/photos"
+                className="px-6 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all flex items-center gap-2"
+              >
+                <Camera className="w-4 h-4 text-teal-600" />
+                <span>Photo Gallery</span>
+              </Link>
+              <Link
+                to="/gallery/videos"
+                className="px-6 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-slate-900 text-white shadow-sm transition-all flex items-center gap-2"
+              >
+                <Video className="w-4 h-4 text-teal-400" />
+                <span>Video Gallery</span>
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-[#13335b] text-white shadow-md shadow-[#13335b]/20 scale-105"
-                  : "bg-white text-gray-700 hover:bg-blue-50 border border-gray-200"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          {/* Sliding Pill Category Filters */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-300 cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "bg-white/90 text-slate-600 hover:text-slate-900 border border-teal-100/80"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="videoCategoryPill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-teal-600 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Video Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredVideos.map((video) => (
-            <div
-              key={video.id}
-              className="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col border border-gray-100 cursor-pointer hover:-translate-y-1.5"
-              onClick={() => setSelectedVideo(video)}
-            >
-              {/* Thumbnail Container */}
-              <div className="relative aspect-video overflow-hidden bg-gray-900">
-                <img
-                  src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
-                  alt={video.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-                {/* Dark overlay */}
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300 flex items-center justify-center">
-                  {/* Pulsing Play Button */}
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#13335b] shadow-xl group-hover:scale-110 group-hover:bg-[#13335b] group-hover:text-white transition-all duration-300">
-                    <Play className="w-6 h-6 sm:w-7 sm:h-7 ml-1 fill-current" />
+          {/* Radar-Pulse Video Grid */}
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+          >
+            {filteredVideos.map((video) => (
+              <motion.div
+                layout
+                key={video.id}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                whileHover={{ y: -5 }}
+                onClick={() => setSelectedVideo(video)}
+                className="group relative bg-white/95 rounded-2xl overflow-hidden shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col border border-teal-100/80 hover:border-teal-400 cursor-pointer"
+              >
+                {/* Thumbnail */}
+                <div className="relative aspect-video overflow-hidden bg-slate-900">
+                  <img
+                    src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+                    alt={video.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-slate-950/35 group-hover:bg-slate-950/55 transition-colors duration-300 flex items-center justify-center">
+                    {/* Triple-Ring Radar Play Button */}
+                    <div className="relative flex items-center justify-center">
+                      <span className="absolute w-16 h-16 rounded-full bg-teal-400/30 animate-ping opacity-0 group-hover:opacity-100"></span>
+                      <span className="absolute w-16 h-16 rounded-full border border-white/40 scale-90 group-hover:scale-125 opacity-0 group-hover:opacity-100 transition-all duration-500"></span>
+                      <div className="relative z-10 w-13 h-13 rounded-full bg-white/95 group-hover:bg-teal-600 text-slate-900 group-hover:text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300">
+                        <Play className="w-5 h-5 ml-0.5 fill-current" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Duration Tag */}
+                  <div className="absolute bottom-3 right-3 bg-slate-950/80 backdrop-blur-md text-white px-2.5 py-1 rounded-lg text-[11px] font-medium flex items-center gap-1 border border-white/10">
+                    <Clock className="w-3 h-3 text-teal-400" />
+                    <span>{video.duration}</span>
+                  </div>
+
+                  {/* Category Badge */}
+                  <div className="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-md text-teal-300 border border-white/15 px-3 py-1 rounded-full text-[11px] font-semibold">
+                    {video.category}
                   </div>
                 </div>
 
-                {/* Duration Tag */}
-                <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-md text-xs font-medium flex items-center space-x-1">
-                  <Clock className="w-3 h-3 mr-1" />
-                  <span>{video.duration}</span>
+                {/* Video Info */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-bold text-base sm:text-lg text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-2 mb-2">
+                      {video.title}
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                      {video.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-teal-700">
+                    <span>Watch Video Story</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </div>
                 </div>
 
-                {/* Category Badge */}
-                <div className="absolute top-3 left-3 bg-[#13335b]/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold">
-                  {video.category}
-                </div>
-              </div>
-
-              {/* Video Info */}
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-bold text-base sm:text-lg text-[#13335b] group-hover:text-[#3b628b] transition-colors line-clamp-2 mb-2">
-                    {video.title}
-                  </h3>
-                  <p className="text-gray-600 text-xs sm:text-sm line-clamp-2 leading-relaxed">
-                    {video.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#13335b]">
-                  <span className="flex items-center group-hover:underline">
-                    Watch Procedure
-                  </span>
-                  <Play className="w-3.5 h-3.5 text-[#3b628b] fill-current" />
-                </div>
-              </div>
-            </div>
-          ))}
+                {/* Gliding Bottom Border */}
+                <div className="h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500"></div>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
+      </section>
 
-        {/* Video Player Modal */}
+      {/* Video Player Modal */}
+      <AnimatePresence>
         {selectedVideo && (
-          <div
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
             onClick={() => setSelectedVideo(null)}
           >
-            <div
-              className="relative w-full max-w-4xl bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20"
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-4xl bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border border-white/15"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Modal Header */}
-              <div className="flex items-center justify-between p-4 bg-gray-900 text-white border-b border-gray-800">
-                <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#3b628b]">
+              <div className="flex items-center justify-between p-4 bg-slate-900 text-white border-b border-slate-800">
+                <div className="flex items-center gap-2.5">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-600 text-white">
                     {selectedVideo.category}
                   </span>
                   <h4 className="font-bold text-sm sm:text-base line-clamp-1">
@@ -196,13 +246,12 @@ const VideoGallery = () => {
                 </div>
                 <button
                   onClick={() => setSelectedVideo(null)}
-                  className="p-1.5 rounded-full hover:bg-gray-800 text-gray-300 hover:text-white transition-colors"
+                  className="p-1.5 rounded-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  <X className="w-6 h-6" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Video Iframe */}
               <div className="relative aspect-video w-full bg-black">
                 <iframe
                   src={`https://www.youtube.com/embed/${selectedVideo.videoId}?autoplay=1&rel=0&modestbranding=1`}
@@ -212,10 +261,12 @@ const VideoGallery = () => {
                   allowFullScreen
                 ></iframe>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
+
+      <CTA />
     </div>
   );
 };

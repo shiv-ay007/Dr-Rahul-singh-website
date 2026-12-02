@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Star, Heart, ThumbsUp, CheckCircle, Send, User } from 'lucide-react';
 import Breadcrumb from '../component/Breadcrumb';
+import feedbackHeroImg from '../assets/gallery/img7.jpg';
 
 const FeedbackPage = () => {
   const [formData, setFormData] = useState({
@@ -94,6 +95,8 @@ const FeedbackPage = () => {
     <>
     <Breadcrumb
         title="Patient Feedback"
+        bgImage={feedbackHeroImg}
+        bgPosition="center 25%"
         items={[
           { label: "Home", link: "/" },
           { label: `Feedback`, link: `/feedback` },

@@ -4,6 +4,7 @@ import { ChevronRight, ArrowRight, Phone, Mail, Clock, MapPin } from "lucide-rea
 
 import neurosurgeryData from '../../Data/NeurosurgeryData'
 import Breadcrumb from "../../component/Breadcrumb";
+import neuroBgImg from "../../assets/background.jpg";
 export default function NeurosurgeryPage() {
   const [selectedSlug, setSelectedSlug] = useState("neuroendoscopy");
   const [selectedItem, setSelectedItem] = useState(neurosurgeryData[0]);
@@ -26,6 +27,7 @@ export default function NeurosurgeryPage() {
     <>
     <Breadcrumb
         title="Advanced Neurosurgery Care"
+        bgImage={neuroBgImg}
         items={[
           { label: "Home", link: "/" },
           { label: `${selectedItem.title}`, link: `/neurosurgery/${selectedItem.slug}` },

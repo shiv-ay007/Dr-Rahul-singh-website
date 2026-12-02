@@ -1,6 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Calendar, Tag, ArrowRight, BookOpen } from "lucide-react";
 import Breadcrumb from "../component/Breadcrumb";
-import BlogCard from "../component/BlogCard";
+import CTA from "../component/CTA";
+import blogHeroImg from "../assets/gallery/img2.jpg";
 
 const blogData = [
   {
@@ -8,151 +12,230 @@ const blogData = [
     slug: "understanding-brain-tumors",
     title: "Understanding Brain Tumors: Symptoms & Treatment",
     category: "Neurosurgery",
+    readTime: "4 min read",
     imageUrl: "https://picsum.photos/400/320?random=1",
     description: `<p>Brain tumors can be life-threatening, but early diagnosis and proper treatment can greatly improve outcomes. This article explores common symptoms and treatment options.</p>`,
-    updatedAt: "2024-12-14T10:30:00Z"
+    updatedAt: "2024-12-14T10:30:00Z",
   },
   {
     id: 2,
     slug: "maintain-healthy-brain",
     title: "How to Maintain a Healthy Brain in Busy Life",
     category: "Health Tips",
+    readTime: "3 min read",
     imageUrl: "https://picsum.photos/400/320?random=2",
     description: `<p>Your brain needs as much care as your body. Learn daily habits and diet tips that can keep your brain sharp despite a hectic routine.</p>`,
-    updatedAt: "2024-12-10T09:20:00Z"
+    updatedAt: "2024-12-10T09:20:00Z",
   },
   {
     id: 3,
     slug: "spine-surgery-guide",
     title: "What to Expect Before and After Spine Surgery",
     category: "Surgery",
+    readTime: "5 min read",
     imageUrl: "https://picsum.photos/400/320?random=3",
     description: `<p>Spine surgeries are complex but effective when well-prepared. This guide helps you understand the journey from consultation to recovery.</p>`,
-    updatedAt: "2024-12-05T08:00:00Z"
+    updatedAt: "2024-12-05T08:00:00Z",
   },
   {
     id: 4,
     slug: "early-signs-neuro-disorders",
     title: "Early Signs of Neurological Disorders in Adults",
     category: "Awareness",
+    readTime: "4 min read",
     imageUrl: "https://picsum.photos/400/320?random=4",
     description: `<p>Spotting the early signs of neurological issues is crucial for timely treatment. Know what symptoms shouldn't be ignored.</p>`,
-    updatedAt: "2024-12-01T14:15:00Z"
-  }
+    updatedAt: "2024-12-01T14:15:00Z",
+  },
 ];
 
+const categories = ["All", "Neurosurgery", "Health Tips", "Surgery", "Awareness"];
+
 function BlogPage() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     });
   };
 
-  const getCategoryColor = (category) => {
-    const colors = {
-      'Neurosurgery': 'bg-red-100 text-red-800',
-      'Health Tips': 'bg-green-100 text-green-800',
-      'Surgery': 'bg-blue-100 text-blue-800',
-      'Awareness': 'bg-yellow-100 text-yellow-800'
-    };
-    return colors[category] || 'bg-gray-100 text-gray-800';
-  };
+  const filteredBlogs =
+    activeCategory === "All"
+      ? blogData
+      : blogData.filter((post) => post.category === activeCategory);
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-slate-800">
       <Breadcrumb
         title="Latest Blogs"
+        bgImage={blogHeroImg}
+        bgPosition="center 30%"
         items={[
           { label: "Home", link: "/" },
           { label: "Blog", link: "/blog" },
         ]}
       />
-      
 
+      <section className="w-full bg-minimal-mint py-14 lg:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute -top-24 right-0 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <div className="absolute -bottom-24 left-0 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
-      {/* Main Content */}
-      <div className="bg-gray-50 min-h-screen py-12">
-        <div className="container mx-auto lg:px-6 px-4">
-          {Array.isArray(blogData) && blogData.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogData.map((post) => (
-                <article 
-                  key={post.id} 
-                  className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden group"
+        <div className="max-w-7xl mx-auto relative z-10">
+          {/* Header & Category Filter Bar */}
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-teal-800 border border-teal-200/70 text-xs font-semibold uppercase tracking-wider mb-3 shadow-2xs">
+              <BookOpen className="w-3.5 h-3.5 text-teal-600" />
+              <span>Neurosurgical Insights</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+              Articles & Patient Health Guides
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Evidence-based insights on brain health, minimally invasive spine surgery, and neurological recovery.
+            </p>
+          </div>
+
+          {/* Animated Sliding Pill Filter */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-300 cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "bg-white/90 text-slate-600 hover:text-slate-900 border border-teal-100/80"
+                  }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="blogCategoryPill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-slate-900 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Editorial Blog Cards Grid */}
+          {Array.isArray(filteredBlogs) && filteredBlogs.length > 0 ? (
+            <motion.div
+              layout
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+            >
+              {filteredBlogs.map((post, index) => (
+                <motion.article
+                  layout
+                  key={post.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  whileHover={{ y: -6 }}
+                  className="group relative bg-white/95 rounded-2xl border border-teal-100/80 hover:border-teal-400 shadow-xs hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                >
+                  {/* Top Center-Outward Border Trace */}
+                  <div className="h-1 w-full bg-slate-100 overflow-hidden">
+                    <div className="h-full w-0 group-hover:w-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500"></div>
+                  </div>
+
                   {/* Image Container */}
-                  <div className="relative overflow-hidden h-48">
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className="relative overflow-hidden h-52 block bg-slate-100"
+                  >
                     <img
                       src={post.imageUrl}
                       alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                      loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    
-                    {/* Category Badge */}
-                    {/* <div className="absolute top-4 left-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getCategoryColor(post.category)}`}>
-                        {post.category}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+
+                    {/* Floating Category Badge */}
+                    <div className="absolute top-3.5 left-3.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 backdrop-blur-md text-teal-300 border border-white/15">
+                        <Tag className="w-3 h-3" />
+                        <span>{post.category}</span>
                       </span>
-                    </div> */}
-                  </div>
-
-                  {/* Content */}
-                  <div className="lg:p-6 p-2 md:p-4">
-                    {/* Date */}
-                    <div className="flex items-center text-sm text-gray-500 mb-3">
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      {formatDate(post.updatedAt)}
                     </div>
 
-                    {/* Title */}
-                    <h2 className="text-xl font-bold text-[#13335b] mb-3 line-clamp-2 group-hover:text-[#3b628b] transition-colors duration-300">
-                      {post.title}
-                    </h2>
+                    {/* Floating Date Badge */}
+                    <div className="absolute bottom-3.5 right-3.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/90 backdrop-blur-md text-slate-900 shadow-sm">
+                        <Calendar className="w-3 h-3 text-teal-600" />
+                        <span>{formatDate(post.updatedAt)}</span>
+                      </span>
+                    </div>
+                  </Link>
 
-                    {/* Description */}
-                    <div 
-                      className="text-gray-600 text-sm mb-4 line-clamp-3"
-                      dangerouslySetInnerHTML={{ __html: post.description }}
-                    />
+                  {/* Card Body */}
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="inline-block text-[11px] font-semibold text-teal-700 uppercase tracking-wider mb-1.5">
+                        {post.readTime || "Medical Guide"}
+                      </span>
 
-                    {/* Read More Button */}
-                    <div className="flex items-center justify-between">
-                      <a
-                        href={`/blog/${post.slug}`}
-                        className="inline-flex items-center px-4 py-2 bg-[#13335b] text-white text-sm font-medium rounded-lg hover:bg-[#3b628b] transition-colors duration-300 group/btn"
+                      <Link to={`/blog/${post.slug}`} className="block">
+                        <h3 className="text-lg font-bold text-slate-900 mb-2.5 line-clamp-2 group-hover:text-teal-700 transition-colors duration-200 leading-snug">
+                          {post.title}
+                        </h3>
+                      </Link>
+
+                      <div
+                        className="text-slate-600 text-xs sm:text-sm mb-5 line-clamp-3 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: post.description }}
+                      />
+                    </div>
+
+                    {/* Animated Read Article Action */}
+                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="inline-flex items-center justify-between w-full text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-teal-700 transition-colors"
                       >
-                        Read More
-                        <svg className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </a>
+                        <span>Read Full Article</span>
+                        <span className="w-8 h-8 rounded-full bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition-all duration-300 group-hover:translate-x-1">
+                          <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </Link>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           ) : (
             <div className="text-center py-16">
-              <div className="bg-white rounded-2xl shadow-lg p-12 max-w-md mx-auto">
-                <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                  </svg>
+              <div className="bg-white rounded-3xl shadow-sm border border-teal-100 p-10 max-w-md mx-auto">
+                <div className="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                  <BookOpen className="w-8 h-8 text-teal-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-[#13335b] mb-2">No Blogs Available</h3>
-                <p className="text-gray-600">Check back later for new medical insights and health tips.</p>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">
+                  No Articles Found
+                </h3>
+                <p className="text-slate-600 text-sm">
+                  Check back soon for new neurological insights and health tips.
+                </p>
               </div>
             </div>
           )}
         </div>
-      </div>
-    </>
+      </section>
+
+      <CTA />
+    </div>
   );
 }
 

@@ -2,19 +2,30 @@
 
 body {
   overflow-x: clip;
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #1e293b;
   background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Heading Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* Luxury Editorial Font Pairing: Playfair Display for Main Headings, Plus Jakarta Sans for UI/Cards */
+h1, h2 {
+  font-family: 'Playfair Display', Georgia, Cambria, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+}
+
+h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: -0.015em;
 }
 
 .font-serif {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Global Cursor Pointer for All Buttons, Links, Clickable Cards & Interactive Elements */
@@ -95,4 +106,32 @@ input[type="reset"],
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Unique Smooth Keyframes for About & Clinical Showcases */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-shimmer-auto {
+  animation: shimmer-sweep 4.5s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 240;
+  animation: dash-flow 3.2s linear infinite;
 }
