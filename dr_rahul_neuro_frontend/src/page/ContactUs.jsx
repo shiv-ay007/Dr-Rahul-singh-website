@@ -109,14 +109,14 @@ const ContactPage = () => {
         <div className="absolute -bottom-24 left-0 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left Column (5/12): Clean Contact Information & Map */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-5 space-y-6"
+              className="lg:col-span-5 flex flex-col justify-between gap-6"
             >
               {/* Clinic Contact Card */}
               <div className="bg-white/95 rounded-3xl shadow-sm border border-teal-100/80 overflow-hidden">
@@ -254,7 +254,7 @@ const ContactPage = () => {
               </div>
 
               {/* Clean Map Card */}
-              <div className="bg-white/95 rounded-3xl shadow-sm p-5 border border-teal-100/80">
+              <div className="bg-white/95 rounded-3xl shadow-sm p-5 border border-teal-100/80 flex-1 flex flex-col">
                 <div className="flex items-center justify-between mb-3.5">
                   <h3 className="font-bold text-slate-900 text-sm sm:text-base">
                     Clinic Location Map
@@ -270,7 +270,7 @@ const ContactPage = () => {
                   </a>
                 </div>
 
-                <div className="h-56 rounded-2xl overflow-hidden border border-slate-200">
+                <div className="flex-1 min-h-[220px] rounded-2xl overflow-hidden border border-slate-200">
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.3945773634146!2d80.94440647489535!3d26.922702859662163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bff512d12f739%3A0x36467f3f86abd718!2sDr%20Rahul%20Singh%2C%20Neurosurgeon%20in%20Lucknow%20(Brain%2C%20Spine%20%26%20Peripheral%20nerve%20Surgeon)!5e0!3m2!1sen!2sin!4v1748341716466!5m2!1sen!2sin"
                     width="100%"
@@ -291,9 +291,9 @@ const ContactPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-7"
+              className="lg:col-span-7 flex flex-col justify-between gap-6"
             >
-              <div className="bg-white/95 rounded-3xl shadow-sm p-6 sm:p-8 lg:p-10 border border-teal-100/80">
+              <div className="bg-white/95 rounded-3xl shadow-sm p-6 sm:p-8 lg:p-10 border border-teal-100/80 flex-1 flex flex-col justify-center">
                 <div className="mb-8">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60 text-xs font-semibold uppercase tracking-wider mb-3">
                     <MessageSquare className="w-3.5 h-3.5 text-teal-600" />
@@ -451,6 +451,44 @@ const ContactPage = () => {
                     </button>
                   </form>
                 )}
+              </div>
+
+              {/* Direct Quick Action Desk Card (Balances Left & Right Column Heights) */}
+              <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-800 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-emerald-300 to-teal-500"></div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-teal-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
+                      <span>Priority Assistance & MRI Review</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-1">
+                      Need Urgent Neuro Consultation?
+                    </h3>
+                    <p className="text-slate-300 text-xs sm:text-sm">
+                      Share your MRI/CT reports directly on WhatsApp or call our 24/7 neuro helpline.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                    <a
+                      href="tel:+918400136465"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors whitespace-nowrap"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-teal-400" />
+                      <span>Call Now</span>
+                    </a>
+                    <a
+                      href={`https://wa.me/918400136465?text=${encodeURIComponent("Hello Dr. Rahul Singh's Clinic, I would like to book a consultation / share MRI reports.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>WhatsApp Clinic</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>

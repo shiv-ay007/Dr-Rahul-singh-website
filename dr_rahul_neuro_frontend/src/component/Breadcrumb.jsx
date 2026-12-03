@@ -1,13 +1,10 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { FaChevronRight } from 'react-icons/fa';
-import { ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import bread from '../assets/bread.webp';
 
 function Breadcrumb({ title, items, bgImage, bgPosition = 'center' }) {
-  const navigate = useNavigate();
-
   return (
     <div
       className="relative h-[220px] sm:h-[250px] lg:h-[300px] w-full overflow-hidden bg-no-repeat bg-cover"
@@ -21,26 +18,11 @@ function Breadcrumb({ title, items, bgImage, bgPosition = 'center' }) {
 
       {/* Centered Content */}
       <div className="relative z-10 h-full w-full max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center text-white">
-        {/* Back Button with navigate(-1) */}
-        <motion.button
-          onClick={() => navigate(-1)}
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="inline-flex items-center gap-1.5 mb-3 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs sm:text-sm font-medium border border-white/25 transition-all cursor-pointer shadow-sm group"
-          title="Go back"
-        >
-          <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
-          <span>Back</span>
-        </motion.button>
-
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold tracking-tight drop-shadow-md"
+          className="text-2xl sm:text-3xl lg:text-[2.5rem] font-bold tracking-tight drop-shadow-md"
         >
           {title}
         </motion.h1>
@@ -71,7 +53,7 @@ function Breadcrumb({ title, items, bgImage, bgPosition = 'center' }) {
                   <span className="text-teal-300 font-medium">{item.label}</span>
                 )}
                 {index < items.length - 1 && (
-                  <FaChevronRight className="mx-2 sm:mx-3 text-[10px] text-slate-300" />
+                  <ChevronRight className="mx-1.5 sm:mx-2.5 w-3.5 h-3.5 text-slate-300" />
                 )}
               </motion.li>
             ))}
